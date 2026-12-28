@@ -3,5 +3,6 @@
 import screen from "./screen.js";
 import touch from "./touch.js";
 import keyboard from "./keyboard.js";
+import speakers from "./speakers.js";
 
-export default [screen, touch, keyboard];
+export default [screen, touch, keyboard, speakers];
