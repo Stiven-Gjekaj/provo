@@ -4,5 +4,6 @@ import screen from "./screen.js";
 import touch from "./touch.js";
 import keyboard from "./keyboard.js";
 import speakers from "./speakers.js";
+import microphone from "./microphone.js";
 
-export default [screen, touch, keyboard, speakers];
+export default [screen, touch, keyboard, speakers, microphone];
