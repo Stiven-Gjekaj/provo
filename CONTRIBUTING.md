@@ -1,7 +1,29 @@
-# How to contribute
+<div align="center">
+  <a href="README.md"><img src="assets/wordmark.svg" alt="Provo" width="420"></a>
+</div>
 
-You can add a test or a language without a framework or a build step. Start the
-page with `npm start` and run the automated tests with `npm test`.
+# Contributing to Provo
+
+Contributions of all kinds are welcome: a new test, a new language, a better
+translation, a correction of the manual steps, and a report from a real device.
+
+- [Add a test](#add-a-test)
+- [Add a language](#add-a-language)
+- [Send your change](#send-your-change)
+
+Before you start a large change, open an issue to agree on the approach.
+[AGENTS.md](AGENTS.md) sets the rules for commits and for writing.
+
+## Development setup
+
+You need Python 3 for the local server and Node.js 22 or later for the tests.
+There is nothing to install and nothing to build.
+
+    git clone https://github.com/Stiven-Gjekaj/provo
+    cd provo
+    npm start
+
+Open http://localhost:8080. Run the automated tests with `npm test`.
 
 ## Rules
 
