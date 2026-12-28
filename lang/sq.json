@@ -1,0 +1,258 @@
+{
+  "app": {
+    "title": "Kontrollo një pajisje të përdorur para se ta blesh",
+    "language": "Gjuha",
+    "back": "Prapa",
+    "privacy": "Zëri dhe pamjet mbeten në këtë pajisje. Faqja nuk i ruan.",
+    "loadError": "Faqja nuk u ngarkua plotësisht. Kontrollo lidhjen me internetin, pastaj ngarkoje përsëri."
+  },
+  "home": {
+    "lead": "Testo ekranin, prekjen, tastierën, zërin dhe kamerat. Pastaj kontrollo gjërat që një faqe interneti nuk mund t'i testojë. Zgjat rreth pesë minuta.",
+    "here": "Kontrollo këtë pajisje",
+    "continue": "Vazhdo kontrollin",
+    "other": "Kontrollo një pajisje tjetër",
+    "otherHint": "A është ky telefoni yt? Zgjidh \"Kontrollo një pajisje tjetër\" dhe hape faqen në pajisjen e përdorur.",
+    "before": "Para se të fillosh",
+    "tips": [
+      "Vendose ndriçimin e ekranit në maksimum.",
+      "Hiqe pajisjen nga heshtja dhe ngrije volumin.",
+      "Shkëputi të gjitha kufjet."
+    ]
+  },
+  "other": {
+    "title": "Hape këtë faqe në pajisjen e përdorur",
+    "scan": "Skanoje këtë kod me kamerën e pajisjes së përdorur.",
+    "qrLabel": "Kodi QR i adresës së faqes",
+    "type": "Në laptop, shkruaje këtë adresë në shfletues:",
+    "wifiTitle": "Nuk ka Wi-Fi?",
+    "wifi": "Ndaje internetin e telefonit tënd. Ndize hotspot-in te cilësimet e telefonit tënd. Pastaj lidhe pajisjen e përdorur me të. Faqja përdor më pak se 200 KB."
+  },
+  "step": {
+    "progress": "Kontrolli {n} nga {total}",
+    "pass": "Kalon",
+    "fail": "Nuk kalon",
+    "skip": "Kapërce",
+    "selected": "Zgjedhja e mëparshme: {mark}",
+    "start": "Fillo testin",
+    "again": "Përsërite testin"
+  },
+  "media": {
+    "wait": "Jep lejen kur ta kërkojë shfletuesi.",
+    "denied": "Shfletuesi nuk mori leje. Jepe lejen te cilësimet e shfletuesit dhe provo përsëri, ose zgjidh Kapërce.",
+    "missing": "Shfletuesi nuk e gjeti këtë pjesë. Nëse pajisja duhet ta ketë, zgjidh Nuk kalon.",
+    "busy": "Pjesa nuk u ndez. Mbylli aplikacionet e tjera që e përdorin dhe provo përsëri. Nëse prapë nuk ndizet, zgjidh Nuk kalon."
+  },
+  "tests": {
+    "screen": {
+      "title": "Ekrani",
+      "how": "Pastroje ekranin. Testi e mbush me një ngjyrë në çdo hap. Prek ekranin ose shtyp një tast për ngjyrën tjetër.",
+      "look": "Kërko pika që mbajnë ngjyrë tjetër, vija, zona të errëta dhe gjurmë të pamjeve të vjetra.",
+      "unsupported": "Ky shfletues nuk mund t'i shfaqë ngjyrat.",
+      "hint": "Ngjyra {n} nga {total}. Prek për ngjyrën tjetër."
+    },
+    "touch": {
+      "title": "Prekja",
+      "how": "Lëvize një gisht nëpër ekran derisa të ngjyrosen të gjithë katrorët. Testi ndalon kur nuk gjen katror të ri për 8 sekonda.",
+      "look": "Një katror që nuk ngjyroset kurrë mund të tregojë një zonë të vdekur. Përsërite testin për t'u siguruar.",
+      "unsupported": "Shfletuesi nuk raporton ekran me prekje.",
+      "hint": "Lëvize gishtin nëpër të gjithë katrorët",
+      "found": "Testi gjeti {n} nga {total} katrorë.",
+      "map": "Katrorët e errët nuk reaguan."
+    },
+    "keyboard": {
+      "title": "Tastiera",
+      "how": "Shtype çdo tast një herë. Tasti që punon merr ngjyrë.",
+      "look": "Kërko taste që nuk reagojnë, ngecin ose duan shumë forcë.",
+      "note": "Shfletuesi nuk i sheh disa taste, për shembull Fn dhe tastet për zërin dhe ndriçimin. Shkronjat në tastierën tënde mund të jenë të ndryshme.",
+      "unsupported": "Faqja e shfaq këtë test vetëm në laptop.",
+      "count": "Tastet që reaguan: {n}",
+      "extra": "Taste të tjera",
+      "board": "Pamja e tastierës"
+    },
+    "speakers": {
+      "title": "Altoparlantët",
+      "how": "Luaje tingullin në secilën anë. Telefonin mbaje horizontalisht.",
+      "look": "Dëgjo nëse një anë nuk ka zë, gumëzhin ose kërcet. Shumë telefona kanë një altoparlant më të dobët pranë veshit, dhe disa pajisje kanë vetëm një altoparlant.",
+      "unsupported": "Ky shfletues nuk mund të krijojë tingull testimi.",
+      "left": "Luaj majtas",
+      "right": "Luaj djathtas",
+      "both": "Luaj në të dyja"
+    },
+    "microphone": {
+      "title": "Mikrofoni",
+      "how": "Fillo testin dhe fol. Shiriti duhet të lëvizë me zërin tënd.",
+      "look": "Fol me zë të ulët, pastaj me zë të lartë. Pastaj mbuloje mikrofonin dhe shiko nëse shiriti ndryshon.",
+      "unsupported": "Ky shfletues nuk mund ta përdorë mikrofonin.",
+      "start": "Ndize mikrofonin",
+      "level": "Niveli i zërit",
+      "heard": "Mikrofoni po merr zë.",
+      "quiet": "Ende nuk ka zë. Fol pranë pajisjes."
+    },
+    "cameras": {
+      "title": "Kamerat",
+      "how": "Fillo testin, pastaj zgjidhe secilën kamerë.",
+      "look": "Kërko njolla të errëta, turbullira, vija dhe avull. Drejtoje kamerën te diçka afër, pastaj te diçka larg.",
+      "unsupported": "Ky shfletues nuk mund t'i përdorë kamerat.",
+      "start": "Ndize kamerën",
+      "camera": "Kamera {n}",
+      "picture": "Pamja e drejtpërdrejtë nga kamera"
+    }
+  },
+  "manual": {
+    "choose": "Çfarë lloj pajisjeje është?",
+    "chooseFirst": "Zgjidhe llojin e pajisjes për të parë hapat.",
+    "note": "Një faqe interneti nuk mund ta testojë këtë. Bëji këta hapa vetë.",
+    "battery": {
+      "title": "Gjendja e baterisë",
+      "steps": {
+        "ios": [
+          "Hap Settings > Battery > Battery Health. Versionet më të vjetra shkruajnë \"Battery Health & Charging\".",
+          "Lexo Maximum Capacity. Apple rekomandon servis kur është nën 80%.",
+          "Hap Settings > General > About. Kërko një mesazh për bateri ose pjesë të tjera të panjohura.",
+          "Shumë iPad nuk e tregojnë gjendjen e baterisë."
+        ],
+        "android": [
+          "Hap Settings > Battery dhe kërko \"Battery health\". Jo të gjithë telefonat e tregojnë.",
+          "Në një telefon Samsung, hap aplikacionin Samsung Members dhe fillo diagnostikimin e telefonit. Zgjidh baterinë.",
+          "Shikoje pjesën e pasme të telefonit nga ana. Nëse pjesa e pasme ose ekrani është ngritur, bateria mund të jetë fryrë. Mos e shtyp."
+        ],
+        "windows": [
+          "Hap menynë Start, shkruaj cmd dhe hap Command Prompt.",
+          "Shkruaj powercfg /batteryreport dhe shtyp Enter. Hap skedarin që tregon.",
+          "Krahaso Full Charge Capacity me Design Capacity. Një ndryshim i madh tregon bateri të konsumuar.",
+          "Shkëpute karikuesin dhe sigurohu që laptopi mbetet i ndezur.",
+          "Vendose laptopin në një tavolinë të rrafshët. Nëse trupi nuk është i rrafshët, bateria mund të jetë fryrë."
+        ],
+        "mac": [
+          "Hap System Settings > Battery. Zgjidh butonin e informacionit pranë Battery Health.",
+          "Kërko \"Normal\". \"Service Recommended\" tregon bateri të konsumuar.",
+          "Lexo Maximum Capacity nëse Mac-u e tregon.",
+          "Shkëpute karikuesin dhe sigurohu që Mac-u mbetet i ndezur."
+        ]
+      }
+    },
+    "lock": {
+      "title": "Bllokimi i llogarisë",
+      "steps": {
+        "ios": [
+          "Mbaro më parë kontrollet e tjera dhe ruaje raportin. Hapat e tjerë e fshijnë pajisjen.",
+          "Kërkoji shitësit të hapë Settings, të zgjedhë emrin e vet dhe të dalë nga llogaria.",
+          "Kërkoji shitësit të përdorë Settings > General > Transfer or Reset > Erase All Content and Settings.",
+          "Ndize pajisjen përsëri. Nuk duhet të kërkojë Apple Account të shitësit. Mos paguaj para këtij hapi.",
+          "Hap Settings > General > About. Carrier Lock duhet të shkruajë \"No SIM restrictions\" nëse përdor një operator tjetër.",
+          "Telefono *#06# dhe krahaso IMEI me kutinë ose faturën. Pyete operatorin tënd nëse telefoni është raportuar i vjedhur."
+        ],
+        "android": [
+          "Mbaro më parë kontrollet e tjera dhe ruaje raportin. Hapat e tjerë e fshijnë pajisjen.",
+          "Kërkoji shitësit të hapë listën e llogarive te Settings dhe të heqë çdo llogari. Përfshi llogaritë Google dhe Samsung.",
+          "Kërkoji shitësit të fillojë rivendosjen e fabrikës (factory reset) nga Settings.",
+          "Ndize pajisjen përsëri. Nuk duhet të kërkojë llogarinë ose PIN-in e shitësit. Mos paguaj para këtij hapi.",
+          "Vendos kartën tënde SIM dhe bëj një telefonatë.",
+          "Telefono *#06# dhe krahaso IMEI me kutinë ose faturën. Pyete operatorin tënd nëse telefoni është raportuar i vjedhur."
+        ],
+        "windows": [
+          "Hap Settings > Accounts > Access work or school. Nuk duhet të tregojë kompani ose shkollë.",
+          "Mbaro më parë kontrollet e tjera dhe ruaje raportin. Hapat e tjerë e rindezin dhe e fshijnë laptopin.",
+          "Rindize laptopin dhe hap cilësimet BIOS ose UEFI. Nuk duhet të kërkojnë fjalëkalim.",
+          "Kërkoji shitësit të përdorë Settings > System > Recovery > Reset this PC dhe të fshijë gjithçka.",
+          "Ndize laptopin përsëri. Nuk duhet të kërkojë llogarinë e shitësit, të një kompanie ose të një shkolle. Mos paguaj para këtij hapi."
+        ],
+        "mac": [
+          "Hap System Settings > General > Device Management. Nuk duhet të tregojë kompani ose shkollë. Versionet më të vjetra e tregojnë te Privacy & Security > Profiles.",
+          "Mbaro më parë kontrollet e tjera dhe ruaje raportin. Hapat e tjerë e fshijnë Mac-un.",
+          "Kërkoji shitësit të hapë System Settings, të zgjedhë emrin e vet dhe të dalë nga llogaria.",
+          "Kërkoji shitësit të përdorë System Settings > General > Transfer or Reset > Erase All Content and Settings.",
+          "Ndize Mac-un përsëri dhe lidhe me internetin. Nuk duhet të kërkojë llogarinë e shitësit, të një kompanie ose të një shkolle. Mos paguaj para këtij hapi."
+        ]
+      }
+    },
+    "charging": {
+      "title": "Karikimi",
+      "steps": {
+        "ios": [
+          "Lidh një karikues që e njeh. Duhet të shfaqet simboli i karikimit.",
+          "Lëvize pak spinën. Karikimi nuk duhet të ndalojë.",
+          "Prit derisa niveli i baterisë të rritet me 1%.",
+          "Nëse telefoni ka karikim pa kabllo, testoje edhe atë."
+        ],
+        "android": [
+          "Lidh një karikues që e njeh. Duhet të shfaqet simboli i karikimit.",
+          "Lëvize pak spinën. Karikimi nuk duhet të ndalojë.",
+          "Prit derisa niveli i baterisë të rritet me 1%.",
+          "Nëse telefoni ka karikim pa kabllo, testoje edhe atë."
+        ],
+        "windows": [
+          "Lidh karikuesin që vjen me laptopin. Simboli i baterisë duhet të tregojë një spinë.",
+          "Lëvize pak spinën. Karikimi nuk duhet të ndalojë.",
+          "Nëse laptopi karikohet me USB-C, testo çdo portë USB-C.",
+          "Prit derisa niveli i baterisë të rritet me 1%."
+        ],
+        "mac": [
+          "Lidh karikuesin që vjen me Mac-un. Simboli i baterisë duhet të tregojë karikim.",
+          "Lëvize pak spinën. Karikimi nuk duhet të ndalojë.",
+          "Testo çdo portë USB-C, dhe MagSafe nëse Mac-u e ka.",
+          "Prit derisa niveli i baterisë të rritet me 1%. macOS mund ta ndalojë karikimin afër 80% për të mbrojtur baterinë."
+        ]
+      }
+    },
+    "water": {
+      "title": "Dëmtimi nga uji",
+      "steps": {
+        "ios": [
+          "Hiqe mbajtësen e SIM-it dhe shiko brenda me dritë. Një shenjë e kuqe tregon kontakt me lëng. Disa modele nuk kanë mbajtëse SIM-i.",
+          "Kërko avull ose pika pas xhamit të kamerës.",
+          "Kërko papastërti të gjelbër ose të bardhë në portën e karikimit.",
+          "Edhe nëse nuk gjen shenja, dëmtimi nga uji është ende i mundur."
+        ],
+        "android": [
+          "Hiqe mbajtësen e SIM-it dhe shiko brenda me dritë. Në shumë modele, një ngjitëse e kuqe ose rozë tregon kontakt me lëng.",
+          "Kërko avull ose pika pas xhamit të kamerës.",
+          "Kërko papastërti të gjelbër ose të bardhë në portën e karikimit.",
+          "Edhe nëse nuk gjen shenja, dëmtimi nga uji është ende i mundur."
+        ],
+        "windows": [
+          "Shiko brenda portave me dritë. Kërko papastërti të gjelbër ose të bardhë.",
+          "Kërko njolla nën xhamin e ekranit dhe mes tasteve.",
+          "Kërko taste që ngjiten dhe një touchpad që nuk klikon.",
+          "Edhe nëse nuk gjen shenja, dëmtimi nga uji është ende i mundur."
+        ],
+        "mac": [
+          "Shiko brenda portave me dritë. Kërko papastërti të gjelbër ose të bardhë.",
+          "Kërko njolla nën xhamin e ekranit dhe mes tasteve.",
+          "Kërko taste që ngjiten dhe një trackpad që nuk klikon.",
+          "Edhe nëse nuk gjen shenja, dëmtimi nga uji është ende i mundur."
+        ]
+      }
+    }
+  },
+  "platforms": {
+    "ios": "iPhone ose iPad",
+    "android": "Android",
+    "windows": "Windows",
+    "mac": "Mac",
+    "other": "E panjohur"
+  },
+  "report": {
+    "title": "Raporti i kontrollit të pajisjes",
+    "shared": "Ky raport vjen nga një pajisje tjetër.",
+    "device": "Pajisja",
+    "time": "Koha",
+    "groups": {
+      "fail": "Nuk kaluan",
+      "pass": "Kaluan",
+      "skip": "U kapërcyen",
+      "unsupported": "Nuk mbështeten nga pajisja ose shfletuesi",
+      "none": "Nuk u bënë"
+    },
+    "limit": "Ky raport tregon vetëm rezultatin që blerësi zgjodhi për çdo kontroll. Nuk jep mendim për pajisjen.",
+    "copy": "Kopjo raportin",
+    "copied": "Raporti u kopjua.",
+    "copyError": "Shfletuesi nuk e kopjoi raportin. Përdor \"Ruaj raportin\".",
+    "save": "Ruaj raportin",
+    "file": "raporti-i-kontrollit",
+    "take": "Merre raportin me vete",
+    "scan": "Skanoje këtë kod me telefonin tënd. Raporti hapet atje.",
+    "qrLabel": "Kodi QR i këtij raporti",
+    "again": "Fillo një kontroll të ri"
+  }
+}

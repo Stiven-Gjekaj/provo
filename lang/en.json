@@ -1,0 +1,258 @@
+{
+  "app": {
+    "title": "Check a used device before you buy it",
+    "language": "Language",
+    "back": "Back",
+    "privacy": "Sound and pictures stay on this device. The page does not save them.",
+    "loadError": "The page did not load fully. Check the internet connection, then load the page again."
+  },
+  "home": {
+    "lead": "Test the screen, touch, keyboard, sound, and cameras. Then check the things that a web page cannot test. It takes about five minutes.",
+    "here": "Check this device",
+    "continue": "Continue the check",
+    "other": "Check another device",
+    "otherHint": "Is this your own phone? Select \"Check another device\" and open the page on the used device.",
+    "before": "Before you start",
+    "tips": [
+      "Set the screen brightness to maximum.",
+      "Turn off silent mode and increase the volume.",
+      "Disconnect all headphones."
+    ]
+  },
+  "other": {
+    "title": "Open this page on the used device",
+    "scan": "Scan this code with the camera of the used device.",
+    "qrLabel": "QR code of the page address",
+    "type": "On a laptop, type this address in the browser:",
+    "wifiTitle": "Is there no Wi-Fi?",
+    "wifi": "Share the internet of your phone. Turn on the hotspot in the settings of your phone. Then connect the used device to it. The page uses less than 200 KB."
+  },
+  "step": {
+    "progress": "Check {n} of {total}",
+    "pass": "Pass",
+    "fail": "Fail",
+    "skip": "Skip",
+    "selected": "Selected before: {mark}",
+    "start": "Start the test",
+    "again": "Do the test again"
+  },
+  "media": {
+    "wait": "Permit the access when the browser asks.",
+    "denied": "The browser did not get permission. Permit the access in the browser settings and try again, or select Skip.",
+    "missing": "The browser found no such part. If this device must have one, select Fail.",
+    "busy": "The part did not start. Close other apps that use it and try again. If it does not start again, select Fail."
+  },
+  "tests": {
+    "screen": {
+      "title": "Screen",
+      "how": "Clean the screen. The test fills it with one color at a time. Tap or press a key for the next color.",
+      "look": "Look for dots that keep a different color, lines, dark areas, and ghosts of old pictures.",
+      "unsupported": "This browser cannot show the colors.",
+      "hint": "Color {n} of {total}. Tap for the next color."
+    },
+    "touch": {
+      "title": "Touch",
+      "how": "Move one finger across the screen until all squares have a color. The test stops when you find no new square for 8 seconds.",
+      "look": "A square that never gets a color can show a dead area. Do the test again to make sure.",
+      "unsupported": "The browser reports no touch screen.",
+      "hint": "Move your finger across all squares",
+      "found": "The test found {n} of {total} squares.",
+      "map": "The dark squares did not react."
+    },
+    "keyboard": {
+      "title": "Keyboard",
+      "how": "Press each key one time. A key that operates gets a color.",
+      "look": "Look for keys that do not react, stick, or need much force.",
+      "note": "The browser cannot see some keys, for example Fn and the keys for sound and brightness. The letters on your keyboard can be different.",
+      "unsupported": "The page shows this test only on a laptop.",
+      "count": "Keys that reacted: {n}",
+      "extra": "Other keys",
+      "board": "Picture of the keyboard"
+    },
+    "speakers": {
+      "title": "Speakers",
+      "how": "Play the sound on each side. Hold a phone sideways.",
+      "look": "Listen for a side with no sound, a buzz, or a crackle. Many phones have one weaker speaker near the ear, and some devices have only one speaker.",
+      "unsupported": "This browser cannot make a test sound.",
+      "left": "Play left",
+      "right": "Play right",
+      "both": "Play both"
+    },
+    "microphone": {
+      "title": "Microphone",
+      "how": "Start the test and speak. The bar must move with your voice.",
+      "look": "Speak softly, then loudly. Then cover the microphone and see if the bar changes.",
+      "unsupported": "This browser cannot use the microphone.",
+      "start": "Start the microphone",
+      "level": "Sound level",
+      "heard": "The microphone receives sound.",
+      "quiet": "There is no sound yet. Speak near the device."
+    },
+    "cameras": {
+      "title": "Cameras",
+      "how": "Start the test, then select each camera.",
+      "look": "Look for dark spots, blur, lines, and fog. Point the camera at something near, then at something far.",
+      "unsupported": "This browser cannot use the cameras.",
+      "start": "Start the camera",
+      "camera": "Camera {n}",
+      "picture": "Live picture from the camera"
+    }
+  },
+  "manual": {
+    "choose": "What type of device is it?",
+    "chooseFirst": "Select the type of device to see the steps.",
+    "note": "A web page cannot test this. Do these steps by hand.",
+    "battery": {
+      "title": "Battery health",
+      "steps": {
+        "ios": [
+          "Open Settings > Battery > Battery Health. Older versions say \"Battery Health & Charging\".",
+          "Read Maximum Capacity. Apple recommends service when it is below 80%.",
+          "Open Settings > General > About. Look for a message about an unknown battery or other parts.",
+          "Many iPads do not show the battery health."
+        ],
+        "android": [
+          "Open Settings > Battery and look for \"Battery health\". Not all phones show it.",
+          "On a Samsung phone, open the Samsung Members app and start the phone diagnostics. Select the battery.",
+          "Look at the back of the phone from the side. If the back or the screen lifts, the battery can be swollen. Do not press it."
+        ],
+        "windows": [
+          "Open the Start menu, type cmd, and open Command Prompt.",
+          "Type powercfg /batteryreport and press Enter. Open the file that it names.",
+          "Compare Full Charge Capacity with Design Capacity. A large difference shows a worn battery.",
+          "Disconnect the charger and make sure that the laptop stays on.",
+          "Put the laptop on a flat table. If the case is not flat, the battery can be swollen."
+        ],
+        "mac": [
+          "Open System Settings > Battery. Select the information button near Battery Health.",
+          "Look for \"Normal\". \"Service Recommended\" shows a worn battery.",
+          "Read Maximum Capacity if the Mac shows it.",
+          "Disconnect the charger and make sure that the Mac stays on."
+        ]
+      }
+    },
+    "lock": {
+      "title": "Account lock",
+      "steps": {
+        "ios": [
+          "Finish the other checks and save the report first. The next steps erase the device.",
+          "Ask the seller to open Settings, select their name, and sign out.",
+          "Ask the seller to use Settings > General > Transfer or Reset > Erase All Content and Settings.",
+          "Start the device again. It must not ask for the Apple Account of the seller. Do not pay before this step.",
+          "Open Settings > General > About. Carrier Lock must say \"No SIM restrictions\" if you use a different carrier.",
+          "Dial *#06# and compare the IMEI with the box or the receipt. Ask your carrier if the phone is reported as stolen."
+        ],
+        "android": [
+          "Finish the other checks and save the report first. The next steps erase the device.",
+          "Ask the seller to open the account list in Settings and remove each account. Include the Google and Samsung accounts.",
+          "Ask the seller to start the factory reset from Settings.",
+          "Start the device again. It must not ask for the account or the PIN of the seller. Do not pay before this step.",
+          "Put in your own SIM card and make a call.",
+          "Dial *#06# and compare the IMEI with the box or the receipt. Ask your carrier if the phone is reported as stolen."
+        ],
+        "windows": [
+          "Open Settings > Accounts > Access work or school. It must show no company or school.",
+          "Finish the other checks and save the report first. The next steps restart and erase the laptop.",
+          "Restart the laptop and open the BIOS or UEFI settings. They must not ask for a password.",
+          "Ask the seller to use Settings > System > Recovery > Reset this PC and remove everything.",
+          "Start the laptop again. It must not ask for the account of the seller, a company, or a school. Do not pay before this step."
+        ],
+        "mac": [
+          "Open System Settings > General > Device Management. It must show no company or school. Older versions show it in Privacy & Security > Profiles.",
+          "Finish the other checks and save the report first. The next steps erase the Mac.",
+          "Ask the seller to open System Settings, select their name, and sign out.",
+          "Ask the seller to use System Settings > General > Transfer or Reset > Erase All Content and Settings.",
+          "Start the Mac again and connect it to the internet. It must not ask for the account of the seller, a company, or a school. Do not pay before this step."
+        ]
+      }
+    },
+    "charging": {
+      "title": "Charging",
+      "steps": {
+        "ios": [
+          "Connect a charger that you know. The charge symbol must appear.",
+          "Move the plug a little. The charge must not stop.",
+          "Wait until the battery level increases by 1%.",
+          "If the phone has wireless charging, test it also."
+        ],
+        "android": [
+          "Connect a charger that you know. The charge symbol must appear.",
+          "Move the plug a little. The charge must not stop.",
+          "Wait until the battery level increases by 1%.",
+          "If the phone has wireless charging, test it also."
+        ],
+        "windows": [
+          "Connect the charger that comes with the laptop. The battery symbol must show a plug.",
+          "Move the plug a little. The charge must not stop.",
+          "If the laptop charges by USB-C, test each USB-C port.",
+          "Wait until the battery level increases by 1%."
+        ],
+        "mac": [
+          "Connect the charger that comes with the Mac. The battery symbol must show a charge.",
+          "Move the plug a little. The charge must not stop.",
+          "Test each USB-C port, and MagSafe if the Mac has it.",
+          "Wait until the battery level increases by 1%. macOS can stop the charge near 80% to protect the battery."
+        ]
+      }
+    },
+    "water": {
+      "title": "Water damage",
+      "steps": {
+        "ios": [
+          "Remove the SIM tray and use a light to look into the slot. A red mark shows contact with liquid. Some models have no SIM tray.",
+          "Look for fog or drops behind the camera glass.",
+          "Look for green or white dirt in the charge port.",
+          "If you find no signs, water damage is still possible."
+        ],
+        "android": [
+          "Remove the SIM tray and use a light to look into the slot. On many models, a red or pink sticker shows contact with liquid.",
+          "Look for fog or drops behind the camera glass.",
+          "Look for green or white dirt in the charge port.",
+          "If you find no signs, water damage is still possible."
+        ],
+        "windows": [
+          "Use a light to look into the ports. Look for green or white dirt.",
+          "Look for stains below the screen glass and between the keys.",
+          "Look for sticky keys and a touchpad that does not click.",
+          "If you find no signs, water damage is still possible."
+        ],
+        "mac": [
+          "Use a light to look into the ports. Look for green or white dirt.",
+          "Look for stains below the screen glass and between the keys.",
+          "Look for sticky keys and a trackpad that does not click.",
+          "If you find no signs, water damage is still possible."
+        ]
+      }
+    }
+  },
+  "platforms": {
+    "ios": "iPhone or iPad",
+    "android": "Android",
+    "windows": "Windows",
+    "mac": "Mac",
+    "other": "Not known"
+  },
+  "report": {
+    "title": "Device check report",
+    "shared": "This report comes from another device.",
+    "device": "Device",
+    "time": "Time",
+    "groups": {
+      "fail": "Failed",
+      "pass": "Passed",
+      "skip": "Skipped",
+      "unsupported": "Not supported by the device or the browser",
+      "none": "Not done"
+    },
+    "limit": "This report shows only the result that the buyer selected for each check. It gives no opinion about the device.",
+    "copy": "Copy the report",
+    "copied": "The report is copied.",
+    "copyError": "The browser did not copy the report. Use \"Save the report\".",
+    "save": "Save the report",
+    "file": "device-check-report",
+    "take": "Take the report with you",
+    "scan": "Scan this code with your own phone. The report opens there.",
+    "qrLabel": "QR code of this report",
+    "again": "Start a new check"
+  }
+}
