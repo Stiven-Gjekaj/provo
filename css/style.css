@@ -1,0 +1,321 @@
+:root {
+  --paper: #ffffff;
+  --panel: #eef1f3;
+  --ink: #11181f;
+  --soft: #4c5863;
+  --line: #c3cbd2;
+  --mark: #ffd21f;
+  --on-mark: #11181f;
+  --pass: #0b6b3a;
+  --fail: #b3201b;
+  --on-result: #ffffff;
+  font: 1.0625rem/1.5 system-ui, sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #11181f;
+    --panel: #1d262f;
+    --ink: #f3f5f7;
+    --soft: #aeb9c3;
+    --line: #46525d;
+    --pass: #57d08d;
+    --fail: #ff8a80;
+    --on-result: #11181f;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+header,
+main {
+  width: 100%;
+  max-width: 44rem;
+  margin: 0 auto;
+  padding: 0 max(1rem, env(safe-area-inset-right)) 0 max(1rem, env(safe-area-inset-left));
+}
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 0.75rem;
+  padding-bottom: 0.75rem;
+}
+
+.brand {
+  padding: 0.1rem 0.6rem 0.2rem;
+  border-radius: 0.3rem;
+  background: var(--mark);
+  color: var(--on-mark);
+  font-size: 1.25rem;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+h1 {
+  margin: 1rem 0 0.5rem;
+  font-size: clamp(1.7rem, 6vw, 2.5rem);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+h1:focus {
+  outline: none;
+}
+
+h2 {
+  margin: 1.75rem 0 0.4rem;
+  font-size: 1.15rem;
+}
+
+p,
+ul,
+ol {
+  margin: 0 0 0.9rem;
+  max-width: 38rem;
+}
+
+li {
+  margin-bottom: 0.5rem;
+  overflow-wrap: anywhere;
+}
+
+.soft {
+  color: var(--soft);
+}
+
+button,
+select {
+  min-height: 3rem;
+  padding: 0.6rem 1rem;
+  border: 2px solid var(--line);
+  border-radius: 0.5rem;
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+select {
+  min-height: 2.75rem;
+  padding: 0.3rem 0.6rem;
+}
+
+button:disabled {
+  opacity: 0.6;
+}
+
+:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 2px;
+}
+
+.action {
+  border-color: var(--mark);
+  background: var(--mark);
+  color: var(--on-mark);
+}
+
+.stack {
+  display: grid;
+  gap: 0.75rem;
+  max-width: 26rem;
+  margin: 1rem 0;
+}
+
+.stack button {
+  min-height: 3.5rem;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin: 0 0 1rem;
+}
+
+[aria-pressed="true"] {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--paper);
+}
+
+/* The progress strip: one part for each check. */
+.strip {
+  display: flex;
+  gap: 3px;
+  margin: 0.25rem 0 0.4rem;
+}
+
+.strip span {
+  flex: 1;
+  height: 0.5rem;
+  border-radius: 2px;
+  background: var(--line);
+}
+
+.strip .pass {
+  background: var(--pass);
+}
+
+.strip .fail {
+  background: var(--fail);
+}
+
+.strip .skip {
+  background: var(--soft);
+}
+
+.strip .now {
+  background: var(--mark);
+  box-shadow: 0 0 0 1px var(--ink);
+}
+
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.quiet {
+  min-height: 2.75rem;
+  padding: 0.25rem 0;
+  border: 0;
+  background: none;
+  text-decoration: underline;
+}
+
+.area {
+  margin: 0.5rem 0 1.5rem;
+}
+
+/* The three answers stay at the bottom of the screen. */
+.answers {
+  position: sticky;
+  bottom: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 0.6rem;
+  margin-top: auto;
+  padding: 0.75rem 0 max(0.75rem, env(safe-area-inset-bottom));
+  border-top: 2px solid var(--line);
+  background: var(--paper);
+}
+
+.answers button {
+  min-height: 3.75rem;
+  padding: 0.4rem;
+}
+
+.answers .pass {
+  border-color: var(--pass);
+  background: var(--pass);
+  color: var(--on-result);
+}
+
+.answers .fail {
+  border-color: var(--fail);
+  background: var(--fail);
+  color: var(--on-result);
+}
+
+/* QR codes and addresses. */
+.qr {
+  display: block;
+  width: min(100%, 20rem);
+  margin: 0.75rem 0 1rem;
+  border: 2px solid var(--line);
+  border-radius: 0.5rem;
+}
+
+.address {
+  font-size: clamp(1.35rem, 6.2vw, 2.4rem);
+  font-weight: 800;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+/* The report. */
+.report {
+  margin: 1rem 0;
+  padding: 1rem;
+  border-radius: 0.5rem;
+  background: var(--panel);
+}
+
+.report h2:first-of-type {
+  margin-top: 1rem;
+}
+
+.report ul {
+  padding-left: 1.2rem;
+}
+
+.report .fail {
+  color: var(--fail);
+}
+
+.report .pass {
+  color: var(--pass);
+}
+
+/* Full screen tests. */
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  width: 100%;
+  height: 100%;
+  outline: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.overlay-hint {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  max-width: none;
+  margin: 0;
+  padding: 2rem;
+  color: #fff;
+  font-size: 1.25rem;
+  text-align: center;
+  pointer-events: none;
+}
+
+.colors {
+  cursor: none;
+}
+
+.only-read {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
