@@ -1,0 +1,290 @@
+import languages from "../lang/index.js";
+import manual from "../manual/index.js";
+import tests from "../tests/index.js";
+import { languageAddress, reportAddress, shortAddress } from "./address.js";
+import { PLATFORMS, readDevice } from "./device.js";
+import { h } from "./dom.js";
+import { chooseLanguage, loadTranslator } from "./i18n.js";
+import { decodeReport, encodeReport, groupChecks, reportText } from "./report.js";
+import { makeResults } from "./results.js";
+
+const device = readDevice(window);
+const results = makeResults(openStorage());
+const main = document.querySelector("#screen");
+
+// All checks, in the order of the report.
+const checks = [
+  ...tests.map(({ id }) => ({ id, kind: "tests" })),
+  ...manual.map((id) => ({ id, kind: "manual" })),
+];
+// The checks that this device can show, in the order of the path.
+const path = checks.filter(({ id, kind }) => kind === "manual" || findTest(id).supported(device));
+
+let lang = chooseLanguage(location.search, navigator.languages);
+let t;
+let stopTest = null;
+let drawnAt = 0;
+
+function findTest(id) {
+  return tests.find((item) => item.id === id);
+}
+
+function openStorage() {
+  try {
+    return window.sessionStorage;
+  } catch {
+    return null;
+  }
+}
+
+// The history of the browser keeps the step, so the back button operates.
+function go(step) {
+  history.pushState({ step }, "", languageAddress(location.href, lang));
+  draw();
+}
+
+function draw() {
+  stopTest?.();
+  stopTest = null;
+  drawnAt = performance.now();
+  main.replaceChildren(...drawStep());
+  document.title = `${main.querySelector("h1").textContent} | Provo`;
+  window.scrollTo(0, 0);
+  main.querySelector("h1").focus({ preventScroll: true });
+}
+
+function drawStep() {
+  const shared = readShared();
+  if (shared) return drawReport(shared, true);
+  const step = history.state?.step ?? "home";
+  if (step === "other") return drawOther();
+  if (results.data.time) {
+    if (step === "report") return drawReport(results.data, false);
+    const index = path.findIndex(({ id }) => id === step);
+    if (index >= 0) return drawCheck(index);
+  }
+  return drawHome();
+}
+
+const heading = (text) => h("h1", { tabindex: "-1" }, text);
+const backButton = () => h("button", { class: "quiet", onclick: () => history.back() }, t("app.back"));
+const steps = (list) => h("ol", {}, list.map((text) => h("li", {}, text)));
+
+// The start.
+
+function startCheck() {
+  results.reset(device.platform, Date.now());
+  for (const { id } of checks) {
+    if (!path.some((check) => check.id === id)) results.mark(id, "unsupported");
+  }
+  go(path[0].id);
+}
+
+function drawHome() {
+  const next = path.find(({ id }) => !results.data.marks[id]);
+  const started = path.some(({ id }) => results.data.marks[id]);
+  return [
+    heading(t("app.title")),
+    h("p", {}, t("home.lead")),
+    h(
+      "div",
+      { class: "stack" },
+      started && next ? h("button", { class: "action", onclick: () => go(next.id) }, t("home.continue")) : null,
+      h("button", { class: started && next ? "" : "action", onclick: startCheck }, t("home.here")),
+      h("button", { onclick: () => go("other") }, t("home.other")),
+    ),
+    h("p", { class: "soft" }, t("home.otherHint")),
+    h("h2", {}, t("home.before")),
+    h("ul", {}, t("home.tips").map((text) => h("li", {}, text))),
+    h("p", { class: "soft" }, t("app.privacy")),
+  ];
+}
+
+// The code for a different device.
+
+function drawOther() {
+  return [
+    h("div", { class: "top" }, backButton()),
+    heading(t("other.title")),
+    h("p", {}, t("other.scan")),
+    qrBox(languageAddress(location.href, lang), t("other.qrLabel")),
+    h("p", {}, t("other.type")),
+    h("p", { class: "address" }, shortAddress(location.href)),
+    h("h2", {}, t("other.wifiTitle")),
+    h("p", {}, t("other.wifi")),
+  ];
+}
+
+// Load the QR library only when a screen needs it.
+function qrBox(text, label) {
+  const box = h("div");
+  import("./qr.js").then(
+    ({ drawQr }) => box.append(drawQr(text, label)),
+    () => box.append(h("p", { role: "alert" }, t("app.loadError"))),
+  );
+  return box;
+}
+
+// One check.
+
+function drawCheck(index) {
+  const { id, kind } = path[index];
+  const mark = results.data.marks[id];
+  const answer = (value) => {
+    // A double tap must not answer the subsequent check.
+    if (performance.now() - drawnAt < 400) return;
+    results.mark(id, value);
+    go(path[index + 1]?.id ?? "report");
+  };
+  const area = h("div", { class: "area" });
+  const text = t(`${kind}.${id}.title`);
+  const screen = [
+    drawStrip(index),
+    h(
+      "div",
+      { class: "top" },
+      h("span", { class: "soft" }, t("step.progress", { n: index + 1, total: path.length })),
+      backButton(),
+    ),
+    heading(text),
+    ...(kind === "tests"
+      ? [h("p", {}, t(`tests.${id}.how`)), h("p", {}, t(`tests.${id}.look`))]
+      : [h("p", { class: "soft" }, t("manual.note"))]),
+    area,
+    mark ? h("p", { class: "soft" }, t("step.selected", { mark: t(`step.${mark}`) })) : null,
+    h(
+      "div",
+      { class: "answers", role: "group", "aria-label": text },
+      ["pass", "fail", "skip"].map((value) =>
+        h("button", { class: value, onclick: () => answer(value) }, t(`step.${value}`)),
+      ),
+    ),
+  ];
+  if (kind === "tests") stopTest = findTest(id).start(area, { t, device });
+  else drawManual(area, id);
+  return screen.filter(Boolean);
+}
+
+function drawStrip(index) {
+  return h(
+    "div",
+    { class: "strip", "aria-hidden": "true" },
+    path.map(({ id }, i) => h("span", { class: i === index ? "now" : (results.data.marks[id] ?? "") })),
+  );
+}
+
+function drawManual(area, id) {
+  const { platform } = results.data;
+  const choose = (value) => {
+    results.setPlatform(value);
+    drawManual(area, id);
+    area.querySelector('[aria-pressed="true"]').focus();
+  };
+  area.replaceChildren(
+    h("p", {}, t("manual.choose")),
+    h(
+      "div",
+      { class: "row" },
+      PLATFORMS.map((value) =>
+        h("button", { "aria-pressed": String(value === platform), onclick: () => choose(value) }, t(`platforms.${value}`)),
+      ),
+    ),
+    PLATFORMS.includes(platform) ? steps(t(`manual.${id}.steps.${platform}`)) : h("p", {}, t("manual.chooseFirst")),
+  );
+}
+
+// The report.
+
+function readShared() {
+  if (!location.hash.startsWith("#r=")) return null;
+  return decodeReport(
+    location.hash.slice(3),
+    checks.map(({ id }) => id),
+    PLATFORMS,
+  );
+}
+
+function drawReport(data, shared) {
+  const status = h("p", { role: "status" });
+  const text = reportText(data, checks, t, lang);
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(text);
+      status.textContent = t("report.copied");
+    } catch {
+      status.textContent = t("report.copyError");
+    }
+  };
+  return [
+    shared ? null : h("div", { class: "top" }, backButton()),
+    heading(t("report.title")),
+    shared ? h("p", {}, t("report.shared")) : null,
+    h(
+      "section",
+      { class: "report" },
+      h("div", {}, `${t("report.device")}: ${t(`platforms.${data.platform}`)}`),
+      h("div", {}, `${t("report.time")}: ${new Date(data.time).toLocaleString(lang)}`),
+      groupChecks(data.marks, checks).map(({ group, checks: found }) => [
+        h("h2", { class: group }, t(`report.groups.${group}`)),
+        h(
+          "ul",
+          {},
+          found.map(({ id, kind }) =>
+            h(
+              "li",
+              {},
+              t(`${kind}.${id}.title`),
+              group === "unsupported" ? h("div", { class: "soft" }, t(`${kind}.${id}.unsupported`)) : null,
+            ),
+          ),
+        ),
+      ]).flat(),
+      h("p", { class: "soft" }, t("report.limit")),
+    ),
+    h(
+      "div",
+      { class: "row" },
+      h("button", { class: "action", onclick: copy }, t("report.copy")),
+      h("button", { onclick: () => saveText(text, `${t("report.file")}.txt`) }, t("report.save")),
+    ),
+    status,
+    ...(shared
+      ? []
+      : [
+          h("h2", {}, t("report.take")),
+          h("p", {}, t("report.scan")),
+          qrBox(reportAddress(location.href, lang, encodeReport(data)), t("report.qrLabel")),
+        ]),
+    h("p", {}, h("button", { onclick: () => go("home") }, t("report.again"))),
+  ].filter(Boolean);
+}
+
+function saveText(text, name) {
+  const url = URL.createObjectURL(new Blob([text], { type: "text/plain;charset=utf-8" }));
+  h("a", { href: url, download: name }).click();
+  setTimeout(() => URL.revokeObjectURL(url), 60000);
+}
+
+// The language.
+
+async function setLanguage(code) {
+  t = await loadTranslator(code);
+  lang = code;
+  document.documentElement.lang = code;
+  const url = new URL(location.href);
+  url.searchParams.set("lang", code);
+  history.replaceState(history.state, "", url);
+  const select = h(
+    "select",
+    { "aria-label": t("app.language"), onchange: (event) => setLanguage(event.target.value) },
+    languages.map(({ code: value, name }) => h("option", { value, selected: value === code }, name)),
+  );
+  document.querySelector("#language").replaceChildren(select);
+  draw();
+}
+
+window.addEventListener("popstate", draw);
+window.addEventListener("pagehide", () => stopTest?.());
+setLanguage(lang).catch(() => {
+  main.replaceChildren(h("p", { role: "alert" }, "The page did not load fully. Load it again. / Faqja nuk u ngarkua plotësisht. Ngarkoje përsëri."));
+});
