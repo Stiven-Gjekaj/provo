@@ -6,6 +6,7 @@
 
 _One guided path of about five minutes, in the browser of the device in front of you._
 
+[![CI](https://img.shields.io/github/actions/workflow/status/Stiven-Gjekaj/provo/ci.yml?branch=main&style=for-the-badge&label=ci&labelColor=ffd21f&logo=githubactions&logoColor=11181f)](https://github.com/Stiven-Gjekaj/provo/actions/workflows/ci.yml)
 ![JavaScript](https://img.shields.io/badge/javascript-ffd21f?style=for-the-badge&logo=javascript&logoColor=11181f)
 ![No build step](https://img.shields.io/badge/no_build_step-ffdd57?style=for-the-badge&logoColor=11181f)
 ![Under 200 KB](https://img.shields.io/badge/under_200_kb-ffe785?style=for-the-badge&logoColor=11181f)
@@ -163,6 +164,8 @@ npm test
 They examine the logic, the language files, the list of checks, and the size of
 the page.
 They do not open a browser, so do the full path in one before you send a change.
+
+GitHub runs the same command on each push and each pull request.
 
 ---
 
