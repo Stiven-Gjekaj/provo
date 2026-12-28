@@ -5,5 +5,6 @@ import touch from "./touch.js";
 import keyboard from "./keyboard.js";
 import speakers from "./speakers.js";
 import microphone from "./microphone.js";
+import cameras from "./cameras.js";
 
-export default [screen, touch, keyboard, speakers, microphone];
+export default [screen, touch, keyboard, speakers, microphone, cameras];
