@@ -23,7 +23,7 @@ export async function openOverlay(name, onClose) {
   document.body.append(el);
   el.focus();
   try {
-    await el.requestFullscreen?.({ navigationUI: "hidden" });
+    await el.requestFullscreen?.({ navigationUI: "hide" });
   } catch {
     // The browser refused. The element fills the page.
   }
