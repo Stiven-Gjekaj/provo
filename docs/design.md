@@ -1,3 +1,7 @@
+<div align="center">
+  <a href="../README.md"><img src="../assets/wordmark.svg" alt="Provo" width="420"></a>
+</div>
+
 # Design
 
 Provo checks a used phone or laptop before a person buys it. The page is
