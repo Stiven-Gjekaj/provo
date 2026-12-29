@@ -2,6 +2,7 @@
 export const devices = {
   ios: () => import("./ios.js"),
   android: () => import("./android.js"),
+  windows: () => import("./windows.js"),
 };
 
 // The apps that a backup can miss, for all devices.
