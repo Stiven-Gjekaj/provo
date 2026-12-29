@@ -130,6 +130,9 @@ The page ignores each name and mark that it does not know.
 - The Content Security Policy in `index.html` permits connections only to the
   host of the page.
 - `spec/size.test.js` fails if all files of the page reach 200 KB.
+- `spec/preload.test.js` fails if `index.html` does not load each start file
+  early. Without this list, the browser finds the files one group after the
+  other, and the first screen is slow on a slow connection.
 - `spec/lang.test.js` fails if a language has a missing key, or if an English
   text contains the word "good".
 - `spec/sell.test.js` fails if a device has a missing step, a source that is not

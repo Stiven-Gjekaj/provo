@@ -39,7 +39,7 @@ Open http://localhost:8080. Run the automated tests with `npm test`.
 ## Add a test
 
 This example adds a vibration test. It needs one new file, one changed index,
-and the texts for each language.
+one line in `index.html`, and the texts for each language.
 
 ### 1. Make `tests/vibration.js`
 
@@ -102,6 +102,13 @@ import cameras from "./cameras.js";
 import vibration from "./vibration.js";
 
 export default [screen, touch, keyboard, speakers, microphone, cameras, vibration];
+```
+
+Add one line below the other `modulepreload` lines in `index.html`. The browser
+then loads the file early, and the first screen comes sooner.
+
+```html
+<link rel="modulepreload" href="tests/vibration.js" />
 ```
 
 ### 3. Add the texts to each language file
