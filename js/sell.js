@@ -145,7 +145,8 @@ export async function drawSell({ t, lang, device, step, go, startCheck }) {
 // The steps of one file, with their sources and the date of the last check.
 function drawSteps(file, name, t, lang) {
   const { sources, ...texts } = file.steps[name];
-  const date = new Date(`${file.checked}T12:00`).toLocaleDateString(lang, { dateStyle: "long" });
+  // Some browsers do not know the names of the months in each language.
+  const date = file.checked;
   return [
     stepList(texts[lang] ?? texts.en),
     h(
