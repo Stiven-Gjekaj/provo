@@ -21,8 +21,13 @@ export function qrBox(text, label, t) {
 // `answers` is a list of { text, look, onclick }.
 export function guideScreen({ t, parts, index, progress, title, body, answers }) {
   const drawnAt = performance.now();
-  // A double tap must not answer the subsequent step.
-  const once = (action) => () => performance.now() - drawnAt >= 400 && action();
+  let answered = false;
+  // A double tap must not answer the subsequent step or answer this one twice.
+  const once = (action) => () => {
+    if (answered || performance.now() - drawnAt < 400) return;
+    answered = true;
+    action();
+  };
   return [
     h(
       "div",
