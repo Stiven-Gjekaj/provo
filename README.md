@@ -162,9 +162,9 @@ These addresses open a path directly:
 | **Selling steps** | `sell/` | 473 | One file for each device, and the list of them |
 | **Languages** | `lang/` | 694 | One text file for each language |
 | **Checks by hand** | `manual/` | 3 | The list. The steps are in the language files |
-| **Page** | `js/`, `index.html` | 946 | The guided paths, the report, the QR code |
+| **Page** | `js/`, `index.html` | 968 | The guided paths, the report, the QR code |
 | **Style** | `css/` | 458 | The layout, light and dark |
-| **Total** | **34 files** | **3017** | Not counting 408 lines of tests and the QR library |
+| **Total** | **34 files** | **3039** | Not counting 433 lines of tests and the QR library |
 
 | Document | Contents |
 | -------- | -------- |
@@ -197,7 +197,7 @@ You need Node.js 22 or later.
 npm test
 ```
 
-45 tests across 13 files.
+46 tests across 14 files.
 They examine the logic, the language files, the list of checks, the selling
 steps, and the size of the page.
 They do not open a browser, so do both paths in one before you send a change.
