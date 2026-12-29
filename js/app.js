@@ -1,7 +1,7 @@
 import languages from "../lang/index.js";
 import manual from "../manual/index.js";
 import tests from "../tests/index.js";
-import { languageAddress, reportAddress, shortAddress } from "./address.js";
+import { pageAddress, reportAddress, shortAddress } from "./address.js";
 import { PLATFORMS, readDevice } from "./device.js";
 import { h } from "./dom.js";
 import { chooseLanguage, loadTranslator } from "./i18n.js";
@@ -39,7 +39,7 @@ function openStorage() {
 
 // The history of the browser keeps the step, so the back button operates.
 function go(step) {
-  history.pushState({ step }, "", languageAddress(location.href, lang));
+  history.pushState({ step }, "", pageAddress(location.href, { lang, mode: "buy" }));
   draw();
 }
 
@@ -102,7 +102,7 @@ function drawOther() {
     h("div", { class: "top" }, backButton(t)),
     heading(t("other.title")),
     h("p", {}, t("other.scan")),
-    qrBox(languageAddress(location.href, lang), t("other.qrLabel"), t),
+    qrBox(pageAddress(location.href, { lang, mode: "buy" }), t("other.qrLabel"), t),
     h("p", {}, t("other.type")),
     h("p", { class: "address" }, shortAddress(location.href)),
     h("h2", {}, t("other.wifiTitle")),
