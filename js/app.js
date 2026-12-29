@@ -10,7 +10,7 @@ import { makeResults } from "./results.js";
 import { backButton, guideScreen, heading, qrBox, stepList } from "./screen.js";
 
 const device = readDevice(window);
-const results = makeResults(openStorage());
+const results = makeResults(openStorage(), "provo-results");
 const main = document.querySelector("#screen");
 
 // All checks, in the order of the report.

@@ -1,16 +1,16 @@
-const KEY = "provo-results";
+const empty = () => ({ platform: null, time: null, marks: {} });
 
-// Keep the results until the tab closes. Thus a reload does not lose them.
-export function makeResults(storage) {
-  let data = { platform: null, time: null, marks: {} };
+// Keep the marks of one path below `key`, so a reload does not lose them.
+export function makeResults(storage, key) {
+  let data = empty();
   try {
-    data = JSON.parse(storage.getItem(KEY)) ?? data;
+    data = JSON.parse(storage.getItem(key)) ?? data;
   } catch {
     // The browser can block the storage. The page then uses memory only.
   }
   const save = () => {
     try {
-      storage.setItem(KEY, JSON.stringify(data));
+      storage.setItem(key, JSON.stringify(data));
     } catch {
       // The results stay in memory.
     }
@@ -30,6 +30,14 @@ export function makeResults(storage) {
     mark(id, value) {
       data.marks[id] = value;
       save();
+    },
+    clear() {
+      data = empty();
+      try {
+        storage.removeItem(key);
+      } catch {
+        // The marks were in memory only.
+      }
     },
   };
 }
