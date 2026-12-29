@@ -7,6 +7,7 @@ import { h } from "./dom.js";
 import { chooseLanguage, loadTranslator } from "./i18n.js";
 import { decodeReport, encodeReport, groupChecks, reportText } from "./report.js";
 import { makeResults } from "./results.js";
+import { backButton, guideScreen, heading, qrBox, stepList } from "./screen.js";
 
 const device = readDevice(window);
 const results = makeResults(openStorage());
@@ -23,7 +24,6 @@ const path = checks.filter(({ id, kind }) => kind === "manual" || findTest(id).s
 let lang = chooseLanguage(location.search, navigator.languages);
 let t;
 let stopTest = null;
-let drawnAt = 0;
 
 function findTest(id) {
   return tests.find((item) => item.id === id);
@@ -46,7 +46,6 @@ function go(step) {
 function draw() {
   stopTest?.();
   stopTest = null;
-  drawnAt = performance.now();
   main.replaceChildren(...drawStep());
   document.title = `${main.querySelector("h1").textContent} | Provo`;
   window.scrollTo(0, 0);
@@ -65,10 +64,6 @@ function drawStep() {
   }
   return drawHome();
 }
-
-const heading = (text) => h("h1", { tabindex: "-1" }, text);
-const backButton = () => h("button", { class: "quiet", onclick: () => history.back() }, t("app.back"));
-const steps = (list) => h("ol", {}, list.map((text) => h("li", {}, text)));
 
 // The start.
 
@@ -104,25 +99,15 @@ function drawHome() {
 
 function drawOther() {
   return [
-    h("div", { class: "top" }, backButton()),
+    h("div", { class: "top" }, backButton(t)),
     heading(t("other.title")),
     h("p", {}, t("other.scan")),
-    qrBox(languageAddress(location.href, lang), t("other.qrLabel")),
+    qrBox(languageAddress(location.href, lang), t("other.qrLabel"), t),
     h("p", {}, t("other.type")),
     h("p", { class: "address" }, shortAddress(location.href)),
     h("h2", {}, t("other.wifiTitle")),
     h("p", {}, t("other.wifi")),
   ];
-}
-
-// Load the QR library only when a screen needs it.
-function qrBox(text, label) {
-  const box = h("div");
-  import("./qr.js").then(
-    ({ drawQr }) => box.append(drawQr(text, label)),
-    () => box.append(h("p", { role: "alert" }, t("app.loadError"))),
-  );
-  return box;
 }
 
 // One check.
@@ -131,46 +116,32 @@ function drawCheck(index) {
   const { id, kind } = path[index];
   const mark = results.data.marks[id];
   const answer = (value) => {
-    // A double tap must not answer the subsequent check.
-    if (performance.now() - drawnAt < 400) return;
     results.mark(id, value);
     go(path[index + 1]?.id ?? "report");
   };
   const area = h("div", { class: "area" });
-  const text = t(`${kind}.${id}.title`);
-  const screen = [
-    drawStrip(index),
-    h(
-      "div",
-      { class: "top" },
-      h("span", { class: "soft" }, t("step.progress", { n: index + 1, total: path.length })),
-      backButton(),
-    ),
-    heading(text),
-    ...(kind === "tests"
-      ? [h("p", {}, t(`tests.${id}.how`)), h("p", {}, t(`tests.${id}.look`))]
-      : [h("p", { class: "soft" }, t("manual.note"))]),
-    area,
-    mark ? h("p", { class: "soft" }, t("step.selected", { mark: t(`step.${mark}`) })) : null,
-    h(
-      "div",
-      { class: "answers", role: "group", "aria-label": text },
-      ["pass", "fail", "skip"].map((value) =>
-        h("button", { class: value, onclick: () => answer(value) }, t(`step.${value}`)),
-      ),
-    ),
-  ];
+  const screen = guideScreen({
+    t,
+    index,
+    parts: path.map((check) => results.data.marks[check.id] ?? ""),
+    progress: t("step.progress", { n: index + 1, total: path.length }),
+    title: t(`${kind}.${id}.title`),
+    body: [
+      ...(kind === "tests"
+        ? [h("p", {}, t(`tests.${id}.how`)), h("p", {}, t(`tests.${id}.look`))]
+        : [h("p", { class: "soft" }, t("manual.note"))]),
+      area,
+      mark ? h("p", { class: "soft" }, t("step.selected", { mark: t(`step.${mark}`) })) : null,
+    ],
+    answers: ["pass", "fail", "skip"].map((value) => ({
+      text: t(`step.${value}`),
+      look: value,
+      onclick: () => answer(value),
+    })),
+  });
   if (kind === "tests") stopTest = findTest(id).start(area, { t, device });
   else drawManual(area, id);
-  return screen.filter(Boolean);
-}
-
-function drawStrip(index) {
-  return h(
-    "div",
-    { class: "strip", "aria-hidden": "true" },
-    path.map(({ id }, i) => h("span", { class: i === index ? "now" : (results.data.marks[id] ?? "") })),
-  );
+  return screen;
 }
 
 function drawManual(area, id) {
@@ -189,7 +160,7 @@ function drawManual(area, id) {
         h("button", { "aria-pressed": String(value === platform), onclick: () => choose(value) }, t(`platforms.${value}`)),
       ),
     ),
-    PLATFORMS.includes(platform) ? steps(t(`manual.${id}.steps.${platform}`)) : h("p", {}, t("manual.chooseFirst")),
+    PLATFORMS.includes(platform) ? stepList(t(`manual.${id}.steps.${platform}`)) : h("p", {}, t("manual.chooseFirst")),
   );
 }
 
@@ -216,7 +187,7 @@ function drawReport(data, shared) {
     }
   };
   return [
-    shared ? null : h("div", { class: "top" }, backButton()),
+    shared ? null : h("div", { class: "top" }, backButton(t)),
     heading(t("report.title")),
     shared ? h("p", {}, t("report.shared")) : null,
     h(
@@ -253,7 +224,7 @@ function drawReport(data, shared) {
       : [
           h("h2", {}, t("report.take")),
           h("p", {}, t("report.scan")),
-          qrBox(reportAddress(location.href, lang, encodeReport(data)), t("report.qrLabel")),
+          qrBox(reportAddress(location.href, lang, encodeReport(data)), t("report.qrLabel"), t),
         ]),
     h("p", {}, h("button", { onclick: () => go("home") }, t("report.again"))),
   ].filter(Boolean);
