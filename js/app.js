@@ -52,7 +52,7 @@ async function draw() {
     screen = await drawStep();
   } catch (error) {
     console.error(error);
-    screen = [heading(t("app.title")), h("p", { role: "alert" }, t("app.loadError"))];
+    screen = [heading(t("start.title")), h("p", { role: "alert" }, t("app.loadError"))];
   }
   if (mine !== turn) return;
   main.replaceChildren(...screen);
