@@ -1,5 +1,6 @@
 // Each device is one file. The page loads it when the seller selects the device.
 export const devices = {
+  ios: () => import("./ios.js"),
 };
 
 // The apps that a backup can miss, for all devices.
