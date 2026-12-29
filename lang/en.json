@@ -254,5 +254,82 @@
     "scan": "Scan this code with your own phone. The report opens there.",
     "qrLabel": "QR code of this report",
     "again": "Start a new check"
+  },
+  "sell": {
+    "home": {
+      "title": "Prepare your device for sale",
+      "lead": "Keep your data, remove your accounts, and erase the device in a safe order.",
+      "choose": "Which device do you sell?",
+      "started": "You started with this device: {device}.",
+      "continue": "Continue",
+      "clear": "Clear the progress",
+      "tips": [
+        "Keep the device until your data is on another device.",
+        "Have a second phone near you for the last steps."
+      ],
+      "privacy": "This page never erases anything. It never asks for a password or a code. Your progress stays on this device only."
+    },
+    "progress": "{device}: step {n} of {total}",
+    "done": "Done",
+    "skip": "Skip",
+    "yes": "Yes",
+    "no": "No",
+    "checked": "These steps are for {version} or later. We checked them on {date}. The menus of your device can be different. The official pages:",
+    "checkedApps": "We checked these steps on {date}. The official pages:",
+    "trade": "Does a trade-in store erase the device with you? Then follow the store.",
+    "report": {
+      "title": "Make a test report for the buyer",
+      "text": "Test the device now, before you erase it. Then you can show the buyer which checks passed.",
+      "here": "Is this the device that you sell? Start the check here. At the end, use the button that brings you back.",
+      "other": "Scan this code with the device that you sell. The selling steps open there. Do all steps on that device.",
+      "start": "Start the check"
+    },
+    "backup": {
+      "title": "Back up your data"
+    },
+    "move": {
+      "title": "Move what a backup can miss"
+    },
+    "stop": {
+      "title": "Does your backup work?",
+      "text": "Answer Yes only if you opened one photo and one file from the backup on a different device.",
+      "why": "The subsequent steps can delete data from this device. After the erase, you cannot get it back without a backup.",
+      "no": "Do not erase the device. Make the backup and check it first.",
+      "report": "You have no test report yet. You cannot show one after the erase.",
+      "reportButton": "Make the report"
+    },
+    "accounts": {
+      "title": "Remove accounts and locks"
+    },
+    "sim": {
+      "title": "Remove the SIM and the memory card"
+    },
+    "handoff": {
+      "title": "Continue on a second phone",
+      "text": "The erase closes this page. Scan this code with a different phone. The last steps open there.",
+      "qrLabel": "QR code of the erase steps",
+      "none": "Do you have no second phone? Then read all the steps on the subsequent screen before you start.",
+      "privacy": "The code contains only the language and the type of device.",
+      "done": "It is open",
+      "skip": "No second phone"
+    },
+    "erase": {
+      "title": "Erase the device",
+      "skipped": "You skipped these steps. Do them before the erase:",
+      "second": "Start only after you removed the accounts and the SIM from the device.",
+      "next": "After the erase",
+      "read": "Read this before you start. This page can close during the erase.",
+      "done": "It is erased"
+    },
+    "final": {
+      "title": "Check the erased device",
+      "done": "Finish and clear the progress"
+    },
+    "end": {
+      "title": "You are at the end of the steps",
+      "text": "The page cleared your progress. It cannot see if the erase is complete, so make sure that the device shows its welcome screen.",
+      "report": "Show the test report to the buyer. The buyer can also open this page and check the device again.",
+      "again": "Prepare another device"
+    }
   }
 }

@@ -1,10 +1,10 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { readdirSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import languages from "../lang/index.js";
 import { apps, devices } from "../sell/index.js";
 import { PLATFORMS } from "../js/device.js";
-import { DEVICE_STEPS } from "../js/sell-path.js";
+import { DEVICE_STEPS, STEPS } from "../js/sell-path.js";
 
 const load = async (get) => (await get()).default;
 const files = { apps: await load(apps) };
@@ -56,4 +56,9 @@ test("each step has the same number of lines in each language", () => {
 
 test("no step says that a device is good", () => {
   for (const { name, en } of steps) assert.doesNotMatch(en.join(" "), /\bgood\b/i, name);
+});
+
+test("each step has a title", () => {
+  const { sell } = JSON.parse(readFileSync(new URL("../lang/en.json", import.meta.url), "utf8"));
+  for (const step of STEPS) assert.ok(sell[step]?.title, step);
 });

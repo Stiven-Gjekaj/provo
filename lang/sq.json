@@ -254,5 +254,82 @@
     "scan": "Skanoje këtë kod me telefonin tënd. Raporti hapet atje.",
     "qrLabel": "Kodi QR i këtij raporti",
     "again": "Fillo një kontroll të ri"
+  },
+  "sell": {
+    "home": {
+      "title": "Përgatite pajisjen për shitje",
+      "lead": "Ruaji të dhënat, hiqi llogaritë dhe fshije pajisjen me një radhë të sigurt.",
+      "choose": "Cilën pajisje po shet?",
+      "started": "Ke filluar me këtë pajisje: {device}.",
+      "continue": "Vazhdo",
+      "clear": "Fshije përparimin",
+      "tips": [
+        "Mbaje pajisjen derisa të dhënat e tua të jenë në një pajisje tjetër.",
+        "Për hapat e fundit, ki pranë një telefon të dytë."
+      ],
+      "privacy": "Kjo faqe nuk fshin kurrë asgjë nga pajisja. Nuk kërkon kurrë fjalëkalim ose kod. Përparimi yt mbetet vetëm në këtë pajisje."
+    },
+    "progress": "{device}: hapi {n} nga {total}",
+    "done": "U bë",
+    "skip": "Kapërce",
+    "yes": "Po",
+    "no": "Jo",
+    "checked": "Këta hapa janë për {version} ose më të re. I kontrolluam më {date}. Menytë e pajisjes sate mund të jenë të ndryshme. Faqet zyrtare:",
+    "checkedApps": "I kontrolluam këta hapa më {date}. Faqet zyrtare:",
+    "trade": "A e fshin dyqani pajisjen bashkë me ty kur e ndërron? Atëherë ndiq dyqanin.",
+    "report": {
+      "title": "Bëj një raport testimi për blerësin",
+      "text": "Testoje pajisjen tani, para se ta fshish. Pastaj mund t'i tregosh blerësit cilat kontrolle kaluan.",
+      "here": "A është kjo pajisja që po shet? Filloje kontrollin këtu. Në fund, përdor butonin që të kthen te këta hapa.",
+      "other": "Skanoje këtë kod me pajisjen që po shet. Hapat e shitjes hapen atje. Bëji të gjithë hapat në atë pajisje.",
+      "start": "Fillo kontrollin"
+    },
+    "backup": {
+      "title": "Bëj kopje rezervë të të dhënave"
+    },
+    "move": {
+      "title": "Transfero çfarë mund të mos përfshijë kopja"
+    },
+    "stop": {
+      "title": "A funksionon kopja jote rezervë?",
+      "text": "Përgjigju Po vetëm nëse ke hapur një foto dhe një skedar nga kopja në një pajisje tjetër.",
+      "why": "Hapat e tjerë mund të fshijnë të dhëna nga kjo pajisje. Pas fshirjes, nuk mund t'i kthesh pa një kopje rezervë.",
+      "no": "Mos e fshi pajisjen. Bëje kopjen dhe kontrolloje më parë.",
+      "report": "Ende nuk ke raport testimi. Pas fshirjes nuk mund ta tregosh.",
+      "reportButton": "Bëje raportin"
+    },
+    "accounts": {
+      "title": "Hiqi llogaritë dhe bllokimet"
+    },
+    "sim": {
+      "title": "Hiqe SIM-in dhe kartën e memories"
+    },
+    "handoff": {
+      "title": "Vazhdo në një telefon të dytë",
+      "text": "Fshirja e mbyll këtë faqe. Skanoje këtë kod me një telefon tjetër. Hapat e fundit hapen atje.",
+      "qrLabel": "Kodi QR i hapave të fshirjes",
+      "none": "Nuk ke telefon të dytë? Atëherë lexoji të gjithë hapat në ekranin tjetër para se të fillosh.",
+      "privacy": "Kodi përmban vetëm gjuhën dhe llojin e pajisjes.",
+      "done": "U hap",
+      "skip": "S'kam telefon të dytë"
+    },
+    "erase": {
+      "title": "Fshije pajisjen",
+      "skipped": "Ke kapërcyer këta hapa. Bëji para fshirjes:",
+      "second": "Fillo vetëm pasi t'i kesh hequr llogaritë dhe SIM-in nga pajisja.",
+      "next": "Pas fshirjes",
+      "read": "Lexoje këtë para se të fillosh. Kjo faqe mund të mbyllet gjatë fshirjes.",
+      "done": "U fshi"
+    },
+    "final": {
+      "title": "Kontrolloje pajisjen e fshirë",
+      "done": "Mbaro dhe fshije përparimin"
+    },
+    "end": {
+      "title": "Je në fund të hapave",
+      "text": "Faqja e fshiu përparimin tënd. Ajo nuk mund ta shohë nëse fshirja ka mbaruar, prandaj sigurohu që pajisja tregon ekranin e mirëseardhjes.",
+      "report": "Tregoja blerësit raportin e testimit. Blerësi mund ta hapë edhe vetë këtë faqe dhe ta kontrollojë pajisjen përsëri.",
+      "again": "Përgatit një pajisje tjetër"
+    }
   }
 }
