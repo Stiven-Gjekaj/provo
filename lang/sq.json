@@ -6,6 +6,13 @@
     "privacy": "Zëri dhe pamjet mbeten në këtë pajisje. Faqja nuk i ruan.",
     "loadError": "Faqja nuk u ngarkua plotësisht. Kontrollo lidhjen me internetin, pastaj ngarkoje përsëri."
   },
+  "start": {
+    "title": "Bli ose shit një pajisje të përdorur",
+    "lead": "Kontrollo një telefon ose laptop të përdorur para se ta blesh. Ose përgatite pajisjen tënde para se ta shesësh.",
+    "buy": "Po blej",
+    "sell": "Po shes",
+    "privacy": "Faqja është falas. Nuk kërkon llogari dhe nuk dërgon të dhëna."
+  },
   "home": {
     "lead": "Testo ekranin, prekjen, tastierën, zërin dhe kamerat. Pastaj kontrollo gjërat që një faqe interneti nuk mund t'i testojë. Zgjat rreth pesë minuta.",
     "here": "Kontrollo këtë pajisje",

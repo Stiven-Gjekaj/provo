@@ -6,6 +6,13 @@
     "privacy": "Sound and pictures stay on this device. The page does not save them.",
     "loadError": "The page did not load fully. Check the internet connection, then load the page again."
   },
+  "start": {
+    "title": "Buy or sell a used device",
+    "lead": "Check a used phone or laptop before you buy it. Or prepare your own device before you sell it.",
+    "buy": "I am buying",
+    "sell": "I am selling",
+    "privacy": "The page is free. It needs no account and sends no data."
+  },
   "home": {
     "lead": "Test the screen, touch, keyboard, sound, and cameras. Then check the things that a web page cannot test. It takes about five minutes.",
     "here": "Check this device",

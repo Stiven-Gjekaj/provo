@@ -1,7 +1,7 @@
 import languages from "../lang/index.js";
 import manual from "../manual/index.js";
 import tests from "../tests/index.js";
-import { pageAddress, reportAddress, shortAddress } from "./address.js";
+import { pageAddress, readMode, reportAddress, shortAddress } from "./address.js";
 import { PLATFORMS, readDevice } from "./device.js";
 import { h } from "./dom.js";
 import { chooseLanguage, loadTranslator } from "./i18n.js";
@@ -30,15 +30,26 @@ function findTest(id) {
 }
 
 // The history of the browser keeps the step, so the back button operates.
-function go(step) {
-  history.pushState({ step }, "", pageAddress(location.href, { lang, mode: "buy" }));
+function go(step, values = { mode: "buy" }) {
+  history.pushState({ step }, "", pageAddress(location.href, { lang, ...values }));
   draw();
 }
 
-function draw() {
+// A step can load a file first. Only the last call shows its screen.
+let turn = 0;
+async function draw() {
   stopTest?.();
   stopTest = null;
-  main.replaceChildren(...drawStep());
+  const mine = ++turn;
+  let screen;
+  try {
+    screen = await drawStep();
+  } catch (error) {
+    console.error(error);
+    screen = [heading(t("app.title")), h("p", { role: "alert" }, t("app.loadError"))];
+  }
+  if (mine !== turn) return;
+  main.replaceChildren(...screen);
   document.title = `${main.querySelector("h1").textContent} | Provo`;
   window.scrollTo(0, 0);
   main.querySelector("h1").focus({ preventScroll: true });
@@ -47,6 +58,9 @@ function draw() {
 function drawStep() {
   const shared = readShared();
   if (shared) return drawReport(shared, true);
+  const mode = readMode(location.search);
+  if (mode === "sell") return drawSelling();
+  if (!mode && !history.state?.step) return drawStart();
   const step = history.state?.step ?? "home";
   if (step === "other") return drawOther();
   if (results.data.time) {
@@ -57,7 +71,24 @@ function drawStep() {
   return drawHome();
 }
 
-// The start.
+// The first question.
+
+function drawStart() {
+  const button = (mode) => h("button", { onclick: () => go("home", { mode }) }, t(`start.${mode}`));
+  return [
+    heading(t("start.title")),
+    h("p", {}, t("start.lead")),
+    h("div", { class: "stack" }, button("buy"), button("sell")),
+    h("p", { class: "soft" }, t("start.privacy")),
+  ];
+}
+
+async function drawSelling() {
+  const { drawSell } = await import("./sell.js");
+  return drawSell({ t, lang, device, step: history.state?.step ?? "home", go, startCheck });
+}
+
+// The start of the buying path.
 
 function startCheck() {
   results.reset(device.platform, Date.now());
