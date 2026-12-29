@@ -6,11 +6,11 @@ import { PLATFORMS, readDevice } from "./device.js";
 import { h } from "./dom.js";
 import { chooseLanguage, loadTranslator } from "./i18n.js";
 import { decodeReport, encodeReport, groupChecks, reportText } from "./report.js";
-import { makeResults } from "./results.js";
+import { makeResults, openStorage } from "./results.js";
 import { backButton, guideScreen, heading, qrBox, stepList } from "./screen.js";
 
 const device = readDevice(window);
-const results = makeResults(openStorage(), "provo-results");
+const results = makeResults(openStorage("sessionStorage"), "provo-results");
 const main = document.querySelector("#screen");
 
 // All checks, in the order of the report.
@@ -27,14 +27,6 @@ let stopTest = null;
 
 function findTest(id) {
   return tests.find((item) => item.id === id);
-}
-
-function openStorage() {
-  try {
-    return window.sessionStorage;
-  } catch {
-    return null;
-  }
 }
 
 // The history of the browser keeps the step, so the back button operates.

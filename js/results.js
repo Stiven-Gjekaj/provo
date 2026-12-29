@@ -1,3 +1,12 @@
+// `name` is "sessionStorage" or "localStorage". The browser can block both.
+export function openStorage(name) {
+  try {
+    return window[name];
+  } catch {
+    return null;
+  }
+}
+
 const empty = () => ({ platform: null, time: null, marks: {} });
 
 // Keep the marks of one path below `key`, so a reload does not lose them.
