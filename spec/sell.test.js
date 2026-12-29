@@ -3,9 +3,9 @@ import assert from "node:assert/strict";
 import { readdirSync, readFileSync } from "node:fs";
 import languages from "../lang/index.js";
 import { apps, devices } from "../sell/index.js";
-import { PLATFORMS } from "../js/device.js";
 import { DEVICE_STEPS, STEPS } from "../js/sell-path.js";
 
+const texts = (code) => JSON.parse(readFileSync(new URL(`../lang/${code}.json`, import.meta.url), "utf8"));
 const load = async (get) => (await get()).default;
 const files = { apps: await load(apps) };
 for (const [id, get] of Object.entries(devices)) files[id] = await load(get);
@@ -20,7 +20,6 @@ test("the index lists each device file", () => {
   const names = readdirSync(new URL("../sell/", import.meta.url)).filter((name) => name !== "index.js");
   assert.deepEqual(names.sort(), Object.keys(files).map((id) => `${id}.js`).sort());
   for (const [id, file] of Object.entries(files)) assert.equal(file.id, id);
-  for (const id of Object.keys(devices)) assert.ok(PLATFORMS.includes(id), id);
 });
 
 test("each device has a version, a date, and all steps", () => {
@@ -59,6 +58,13 @@ test("no step says that a device is good", () => {
 });
 
 test("each step has a title", () => {
-  const { sell } = JSON.parse(readFileSync(new URL("../lang/en.json", import.meta.url), "utf8"));
+  const { sell } = texts("en");
   for (const step of STEPS) assert.ok(sell[step]?.title, step);
+});
+
+test("each device has a name in each language", () => {
+  for (const { code } of languages) {
+    const { platforms } = texts(code);
+    for (const id of Object.keys(devices)) assert.ok(platforms[id], `${code}.${id}`);
+  }
 });

@@ -1,12 +1,13 @@
 import { apps, devices } from "../sell/index.js";
 import { pageAddress } from "./address.js";
-import { PLATFORMS } from "./device.js";
 import { h } from "./dom.js";
 import { makeResults, openStorage } from "./results.js";
 import { backButton, guideScreen, heading, qrBox, stepList } from "./screen.js";
 import { ERASE_STEPS, STEPS, firstOpenStep, nextStep, openStep, skippedSteps } from "./sell-path.js";
 
 // The screens of the selling path. The page loads this file only for a seller.
+
+const DEVICES = Object.keys(devices);
 
 const STRIP = { done: "pass", yes: "pass", no: "fail", skip: "skip" };
 
@@ -25,7 +26,7 @@ export async function drawSell({ t, lang, device, step, go, startCheck }) {
   // The second device has the platform in its address and shows the erase only.
   // It forgets the answers with its tab, so the next sale asks them again.
   const asked = new URLSearchParams(location.search).get("erase");
-  const second = PLATFORMS.includes(asked);
+  const second = DEVICES.includes(asked);
   const store = second ? openStore(`provo-erase-${asked}`, "sessionStorage") : openStore("provo-sell", "localStorage");
   const { marks } = store.data;
   const platform = second ? asked : store.data.platform;
@@ -34,7 +35,7 @@ export async function drawSell({ t, lang, device, step, go, startCheck }) {
   const goHome = () => go("home", { mode: "sell" });
 
   if (step === "end") return drawEnd(t, goHome);
-  if (!PLATFORMS.includes(platform) || (step === "home" && !second)) return drawHome({ t, device, store, open });
+  if (!DEVICES.includes(platform) || (step === "home" && !second)) return drawHome({ t, device, store, open });
 
   const now = openStep(path.includes(step) ? step : firstOpenStep(path, marks), marks);
   const answer = (value) => {
@@ -55,7 +56,8 @@ export async function drawSell({ t, lang, device, step, go, startCheck }) {
     report: () => ({
       body: [
         text("report.text"),
-        ...(platform === device.platform
+        // The page does not know each device, so it then trusts the seller.
+        ...(platform === device.platform || !DEVICES.includes(device.platform)
           ? [text("report.here"), h("p", {}, h("button", { class: "action", onclick: startCheck }, t("sell.report.start")))]
           : [text("report.other"), qrBox(pageAddress(location.href, { lang, mode: "sell" }), t("other.qrLabel"), t)]),
       ],
@@ -175,7 +177,7 @@ function drawHome({ t, device, store, open }) {
   return [
     heading(t("sell.home.title")),
     h("p", {}, t("sell.home.lead")),
-    ...(PLATFORMS.includes(platform)
+    ...(DEVICES.includes(platform)
       ? [
           h("p", {}, t("sell.home.started", { device: t(`platforms.${platform}`) })),
           h(
@@ -190,7 +192,7 @@ function drawHome({ t, device, store, open }) {
           h(
             "div",
             { class: "stack" },
-            PLATFORMS.map((value) =>
+            DEVICES.map((value) =>
               h("button", { class: value === device.platform ? "action" : "", onclick: () => choose(value) }, t(`platforms.${value}`)),
             ),
           ),
