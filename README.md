@@ -2,9 +2,9 @@
 
 ![Provo](assets/wordmark.svg)
 
-### Check a used phone or laptop before you buy it
+### Check a used phone or laptop before you buy it, or prepare yours for sale
 
-_One guided path of about five minutes, in the browser of the device in front of you._
+_Two guided paths in the browser, one for the buyer and one for the seller._
 
 [![CI](https://img.shields.io/github/actions/workflow/status/Stiven-Gjekaj/provo/ci.yml?branch=main&style=for-the-badge&label=ci&labelColor=ffd21f&logo=githubactions&logoColor=11181f)](https://github.com/Stiven-Gjekaj/provo/actions/workflows/ci.yml)
 ![JavaScript](https://img.shields.io/badge/javascript-ffd21f?style=for-the-badge&logo=javascript&logoColor=11181f)
@@ -17,6 +17,7 @@ _One guided path of about five minutes, in the browser of the device in front of
   <a href="https://stiven-gjekaj.github.io/provo/"><b>Open the page</b></a> |
   <a href="#what-it-checks"><b>What it checks</b></a> |
   <a href="#use-it"><b>Use it</b></a> |
+  <a href="#sell-a-device"><b>Sell a device</b></a> |
   <a href="#privacy"><b>Privacy</b></a> |
   <a href="#project-structure"><b>Structure</b></a> |
   <a href="CONTRIBUTING.md"><b>Contribute</b></a>
@@ -29,6 +30,7 @@ _One guided path of about five minutes, in the browser of the device in front of
 > [!NOTE]
 > **Tested in Chrome on macOS**, with a simulated phone, camera, and
 > microphone. Safari, Firefox, and real phones still need a test.
+> No test erased a real device.
 > [docs/limitations.md](docs/limitations.md) says what each check cannot find.
 
 ---
@@ -45,6 +47,10 @@ At the end you get a short report that you can keep.
 
 The report shows only which checks passed, failed, or did not happen.
 It gives no opinion about the device.
+
+The page also has a path for the seller.
+It gives the steps to back up, remove the accounts, and erase the device in a
+safe order.
 
 <table>
 <tr>
@@ -92,7 +98,7 @@ Android, Windows, and Mac:
 ## Use it
 
 1. Open **[stiven-gjekaj.github.io/provo](https://stiven-gjekaj.github.io/provo/)**
-   on your own phone.
+   on your own phone, and select **I am buying**.
 2. Select **Check another device**. The page shows a QR code.
 3. Scan the code with the used phone. On a laptop, type the short address.
 4. Do each check on the used device.
@@ -100,7 +106,35 @@ Android, Windows, and Mac:
    report.
 
 If there is no Wi-Fi, share the internet of your phone.
-The first load is about 32 KB in Albanian on the live page.
+
+---
+
+## Sell a device
+
+Open the page on the device that you sell, and select **I am selling**.
+
+1. Make a test report for the buyer.
+2. Back up, then open one photo and one file from the backup.
+3. Move what a backup can miss: two-factor codes, bank apps, and chats.
+4. Answer the question "Does your backup work?".
+   The page shows no later step before you answer Yes.
+5. Remove the accounts, then the SIM and the memory card.
+6. Scan a QR code with a second phone, because the erase closes the page.
+7. Erase the device, and check that it asks for no old account.
+
+The steps come from the support pages of Apple, Google, Samsung, Microsoft, and
+WhatsApp.
+Each screen links them, and shows the system version and the date of the last
+check.
+The page never erases anything, and it never asks for a password or a code.
+
+These addresses open a path directly:
+
+| Address | Opens |
+| ------- | ----- |
+| `?mode=buy` | The path of the buyer |
+| `?mode=sell` | The path of the seller |
+| `?lang=sq&mode=sell` | The path of the seller in Albanian |
 
 ---
 
@@ -110,6 +144,8 @@ The first load is about 32 KB in Albanian on the live page.
   files.
 - **Sound and pictures stay on the device.** The page does not record or save
   them.
+- **The progress of a seller stays on the device**, also after the tab closes.
+  "Clear the progress" removes it.
 - **The page connects to no other host.** The Content Security Policy in
   `index.html` stops it.
 - **The QR codes come from the page**, not from an outside service.
@@ -123,11 +159,12 @@ The first load is about 32 KB in Albanian on the live page.
 | Area | Files | Lines | Responsibility |
 | ---- | ----- | ----- | -------------- |
 | **Tests** | `tests/` | 443 | One file for each test, and the list of them |
-| **Languages** | `lang/` | 522 | One text file for each language |
+| **Selling steps** | `sell/` | 473 | One file for each device, and the list of them |
+| **Languages** | `lang/` | 694 | One text file for each language |
 | **Checks by hand** | `manual/` | 3 | The list. The steps are in the language files |
-| **Page** | `js/`, `index.html` | 619 | The guided path, the report, the QR code |
-| **Style** | `css/` | 436 | The layout, light and dark |
-| **Total** | **25 files** | **2023** | Not counting 267 lines of tests and the QR library |
+| **Page** | `js/`, `index.html` | 946 | The guided paths, the report, the QR code |
+| **Style** | `css/` | 458 | The layout, light and dark |
+| **Total** | **34 files** | **3017** | Not counting 408 lines of tests and the QR library |
 
 | Document | Contents |
 | -------- | -------- |
@@ -160,10 +197,10 @@ You need Node.js 22 or later.
 npm test
 ```
 
-29 tests across 11 files.
-They examine the logic, the language files, the list of checks, and the size of
-the page.
-They do not open a browser, so do the full path in one before you send a change.
+45 tests across 13 files.
+They examine the logic, the language files, the list of checks, the selling
+steps, and the size of the page.
+They do not open a browser, so do both paths in one before you send a change.
 
 GitHub runs the same command on each push and each pull request.
 
@@ -178,8 +215,8 @@ A push to `main` updates the live page, and there is no build.
 
 ## Contributing
 
-[CONTRIBUTING.md](CONTRIBUTING.md) shows how to add one test and one language,
-with full examples.
+[CONTRIBUTING.md](CONTRIBUTING.md) shows how to add one test, one device, and
+one language, with full examples.
 Follow the [Code of Conduct](CODE_OF_CONDUCT.md), and read
 [SUPPORT.md](SUPPORT.md) if you need help.
 [AGENTS.md](AGENTS.md) sets the rules for commits and for writing.
