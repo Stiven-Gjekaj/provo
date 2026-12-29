@@ -39,15 +39,31 @@ A missing camera can be a fault, and a hidden test would hide it.
 - The page gives most menu names in English, also in the Albanian text.
 - If you find no sign of water, water damage is still possible.
 
+## The selling path
+
+- No test erased a real device. The erase, the sign-out, and the welcome screen
+  come from the support pages of the makers.
+- The page cannot see if a backup works or if an erase is complete. The seller
+  gives the answers.
+- The steps can be old. Each screen shows the date of the last check and links
+  the official pages.
+- Android has steps for Google and Samsung. For a phone of a different maker,
+  the page sends the seller to the support page of that maker.
+- The advice about bank apps, and about chat apps other than WhatsApp, is
+  general. It does not come from an official page.
+- A test report of a seller shows the account lock as not done. The buyer must
+  do that check.
+- The Albanian text needs a check by a second reader.
+
 ## The report
 
-- It shows what the buyer selected. The page does not check the answers.
+- It shows what a person selected. The page does not check the answers.
 - Any person can write a report address with different results. It is a note and
   not a proof.
 
 ## Tested browsers
 
-The full path passes in Chrome on macOS, with a simulated phone, camera, and
+Both paths pass in Chrome on macOS, in English and Albanian, with a simulated phone, camera, and
 microphone.
 Safari, Firefox, and real phones still need a test.
 If you do one, open an issue with the model, the browser, and the result.

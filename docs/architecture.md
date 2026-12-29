@@ -9,6 +9,13 @@ There is no framework and no build step, so the files in the repository are the
 files that the browser gets.
 [design.md](design.md) gives the reasons for this.
 
+## The two paths
+
+`?mode=buy` opens the path of the buyer, and `?mode=sell` opens the path of the
+seller.
+Without `mode`, the page asks which path the person wants.
+A report address opens the report directly.
+
 ## The path of a check
 
 ```
@@ -21,6 +28,9 @@ index.html
   -> manual/index.js  gives the checks to do by hand
   -> js/report.js     makes the text and the address of the report
 ```
+
+`js/screen.js` has the parts that both paths use: the guided step, the list of
+steps, the back button, and the QR code.
 
 `js/app.js` puts the name of the current step into the history of the browser.
 Thus the back button of a phone goes to the check before, and a reload shows the
@@ -42,6 +52,35 @@ The camera and microphone tests stop their streams there.
 
 [CONTRIBUTING.md](../CONTRIBUTING.md#add-a-test) has a full example.
 
+## The selling path
+
+```
+js/app.js
+  -> js/sell.js         draws the screens; loads only for a seller
+  -> js/sell-path.js    gives the order of the steps and the stop rule
+  -> sell/index.js      lists the devices
+  -> sell/<device>.js   gives the steps, sources, version, and date of a device
+  -> sell/apps.js       gives the steps for apps, for all devices
+```
+
+The page loads the file of a device only after the seller selects that device.
+
+The accounts step and all steps after it are locked.
+`openStep` in `js/sell-path.js` gives the stop screen until the seller answers
+Yes to "Does your backup work?".
+A new answer in the backup step locks them again.
+
+The QR code before the erase holds `?lang=`, `mode=sell`, and
+`erase=<device>`, and no other data.
+The second phone shows only the stop question, the erase, and the final check.
+
+The seller also uses the path of the buyer for the test report.
+That run leaves out the account lock, because its steps erase the device.
+The report shows this check as not done.
+
+[CONTRIBUTING.md](../CONTRIBUTING.md#add-a-device-to-the-selling-path) has a
+full example.
+
 ## The languages
 
 `?lang=` in the address selects the language.
@@ -53,7 +92,14 @@ A text that a language does not have comes from English.
 
 The results stay in the session storage of the tab.
 A reload keeps them, and the browser removes them with the tab.
-If the browser blocks the storage, the results stay in memory only.
+
+The progress of the seller stays in the local storage of the browser.
+Thus it stays after the tab closes, because a backup can take many hours.
+The seller removes it with "Clear the progress" or at the last step.
+The second phone uses the session storage, so each sale asks the stop question
+again.
+
+If the browser blocks the storage, the page keeps both in memory only.
 
 ## The report address
 
@@ -86,5 +132,7 @@ The page ignores each name and mark that it does not know.
 - `spec/size.test.js` fails if all files of the page reach 200 KB.
 - `spec/lang.test.js` fails if a language has a missing key, or if an English
   text contains the word "good".
+- `spec/sell.test.js` fails if a device has a missing step, a source that is not
+  an official page, or a different number of lines in one language.
 - `spec/checks.test.js` fails if a test has no texts, or if a manual check has no
   steps for a platform.

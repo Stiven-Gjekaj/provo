@@ -5,15 +5,41 @@
 # Design
 
 Provo checks a used phone or laptop before a person buys it. The page is
-static. It has no server, no account, and no tracking.
+static. It also helps a person who sells a device. It has no server, no account,
+and no tracking.
 
-## The path
+## The path of the buyer
 
 1. Start. The buyer selects "Check this device" or "Check another device".
 2. Another device. The page shows a QR code and the short address.
 3. Tests. Each screen has one test. The buyer selects Pass, Fail, or Skip.
 4. Manual checks. The page tells the buyer where to look.
 5. Report. The buyer copies it, saves it, or scans it with a different phone.
+
+## The path of the seller
+
+1. Select the device.
+2. Make the test report.
+3. Back up, and open one photo and one file from the backup.
+4. Move what a backup can miss.
+5. Stop. "Does your backup work?"
+6. Remove the accounts and locks.
+7. Remove the SIM and the memory card.
+8. Scan the code with a second phone.
+9. Erase.
+10. Final check.
+
+## Decisions for the seller
+
+- The report comes first, because the seller cannot make it after the erase.
+- The stop screen comes before the accounts, because the sign-out on iOS 26
+  also offers to erase the device.
+- The second phone keeps the last steps open, because the erase closes the page.
+- The steps are in files, with their source, version, and date. A reader can
+  thus compare them with the page of the maker.
+- The page does not erase, and it does not ask for a password or a code.
+- If a trade-in store erases the device with the seller, the seller follows the
+  store.
 
 ## Decisions
 
@@ -30,6 +56,7 @@ static. It has no server, no account, and no tracking.
   does not send that part to a server.
 - The Content Security Policy in `index.html` stops connections to other
   hosts. Thus audio and video cannot leave the device by accident.
-- The results stay in the memory of the tab. They go away with the tab.
+- The results of a check stay in the tab. They go away with the tab. The progress
+  of a seller stays until the seller clears it.
 - All files together stay below 200 KB. `spec/size.test.js` checks this.
 - The page gives no score and no opinion about the device.
