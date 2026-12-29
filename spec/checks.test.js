@@ -34,3 +34,7 @@ test("each identifier is unique and fits in the report address", () => {
     assert.ok(!["home", "other", "report"].includes(id));
   }
 });
+
+test("Account lock is the last manual check", () => {
+  assert.equal(manual.at(-1), "lock");
+});
