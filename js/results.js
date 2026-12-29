@@ -28,8 +28,9 @@ export function makeResults(storage, key) {
     get data() {
       return data;
     },
-    reset(platform, time) {
-      data = { platform, time, marks: {} };
+    // `more` holds other values of this run, for example { seller: true }.
+    reset(platform, time, more = {}) {
+      data = { ...more, platform, time, marks: {} };
       save();
     },
     setPlatform(platform) {

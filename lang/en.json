@@ -251,7 +251,7 @@
       "unsupported": "Not supported by the device or the browser",
       "none": "Not done"
     },
-    "limit": "This report shows only the result that the buyer selected for each check. It gives no opinion about the device.",
+    "limit": "This report shows only the result that a person selected for each check. It gives no opinion about the device.",
     "copy": "Copy the report",
     "copied": "The report is copied.",
     "copyError": "The browser did not copy the report. Use \"Save the report\".",
@@ -260,7 +260,9 @@
     "take": "Take the report with you",
     "scan": "Scan this code with your own phone. The report opens there.",
     "qrLabel": "QR code of this report",
-    "again": "Start a new check"
+    "again": "Start a new check",
+    "seller": "Keep the report on a different device. The erase also deletes it from this device. The report shows the account lock as not done, because you remove the accounts later.",
+    "return": "Back to the selling steps"
   },
   "sell": {
     "home": {

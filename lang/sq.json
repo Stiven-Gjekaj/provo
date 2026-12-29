@@ -251,7 +251,7 @@
       "unsupported": "Nuk mbështeten nga pajisja ose shfletuesi",
       "none": "Nuk u bënë"
     },
-    "limit": "Ky raport tregon vetëm rezultatin që blerësi zgjodhi për çdo kontroll. Nuk jep mendim për pajisjen.",
+    "limit": "Ky raport tregon vetëm rezultatin që zgjodhi një person për çdo kontroll. Nuk jep mendim për pajisjen.",
     "copy": "Kopjo raportin",
     "copied": "Raporti u kopjua.",
     "copyError": "Shfletuesi nuk e kopjoi raportin. Përdor \"Ruaj raportin\".",
@@ -260,7 +260,9 @@
     "take": "Merre raportin me vete",
     "scan": "Skanoje këtë kod me telefonin tënd. Raporti hapet atje.",
     "qrLabel": "Kodi QR i këtij raporti",
-    "again": "Fillo një kontroll të ri"
+    "again": "Fillo një kontroll të ri",
+    "seller": "Ruaje raportin në një pajisje tjetër. Fshirja e heq edhe raportin nga kjo pajisje. Bllokimi i llogarisë del si i pabërë, sepse llogaritë i heq më vonë.",
+    "return": "Kthehu te hapat e shitjes"
   },
   "sell": {
     "home": {

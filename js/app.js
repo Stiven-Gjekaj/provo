@@ -18,12 +18,18 @@ const checks = [
   ...tests.map(({ id }) => ({ id, kind: "tests" })),
   ...manual.map((id) => ({ id, kind: "manual" })),
 ];
-// The checks that this device can show, in the order of the path.
-const path = checks.filter(({ id, kind }) => kind === "manual" || findTest(id).supported(device));
+// The checks that this device can show.
+const supported = checks.filter(({ id, kind }) => kind === "manual" || findTest(id).supported(device));
 
 let lang = chooseLanguage(location.search, navigator.languages);
 let t;
 let stopTest = null;
+
+// The steps of the lock check erase the device. A seller does this check later,
+// with the selling steps, so the report shows it as not done.
+function readPath() {
+  return results.data.seller ? supported.filter(({ id }) => id !== "lock") : supported;
+}
 
 function findTest(id) {
   return tests.find((item) => item.id === id);
@@ -65,7 +71,7 @@ function drawStep() {
   if (step === "other") return drawOther();
   if (results.data.time) {
     if (step === "report") return drawReport(results.data, false);
-    const index = path.findIndex(({ id }) => id === step);
+    const index = readPath().findIndex(({ id }) => id === step);
     if (index >= 0) return drawCheck(index);
   }
   return drawHome();
@@ -85,20 +91,21 @@ function drawStart() {
 
 async function drawSelling() {
   const { drawSell } = await import("./sell.js");
-  return drawSell({ t, lang, device, step: history.state?.step ?? "home", go, startCheck });
+  return drawSell({ t, lang, device, step: history.state?.step ?? "home", go, startCheck: () => startCheck(true) });
 }
 
 // The start of the buying path.
 
-function startCheck() {
-  results.reset(device.platform, Date.now());
-  for (const { id } of checks) {
-    if (!path.some((check) => check.id === id)) results.mark(id, "unsupported");
+function startCheck(seller = false) {
+  results.reset(device.platform, Date.now(), { seller });
+  for (const check of checks) {
+    if (!supported.includes(check)) results.mark(check.id, "unsupported");
   }
-  go(path[0].id);
+  go(readPath()[0].id);
 }
 
 function drawHome() {
+  const path = readPath();
   const next = path.find(({ id }) => !results.data.marks[id]);
   const started = path.some(({ id }) => results.data.marks[id]);
   return [
@@ -108,7 +115,7 @@ function drawHome() {
       "div",
       { class: "stack" },
       started && next ? h("button", { class: "action", onclick: () => go(next.id) }, t("home.continue")) : null,
-      h("button", { class: started && next ? "" : "action", onclick: startCheck }, t("home.here")),
+      h("button", { class: started && next ? "" : "action", onclick: () => startCheck() }, t("home.here")),
       h("button", { onclick: () => go("other") }, t("home.other")),
     ),
     h("p", { class: "soft" }, t("home.otherHint")),
@@ -136,6 +143,7 @@ function drawOther() {
 // One check.
 
 function drawCheck(index) {
+  const path = readPath();
   const { id, kind } = path[index];
   const mark = results.data.marks[id];
   const answer = (value) => {
@@ -249,7 +257,14 @@ function drawReport(data, shared) {
           h("p", {}, t("report.scan")),
           qrBox(reportAddress(location.href, lang, encodeReport(data)), t("report.qrLabel"), t),
         ]),
-    h("p", {}, h("button", { onclick: () => go("home") }, t("report.again"))),
+    data.seller
+      ? h(
+          "div",
+          { class: "warning" },
+          h("p", {}, t("report.seller")),
+          h("button", { class: "action", onclick: () => go("report", { mode: "sell" }) }, t("report.return")),
+        )
+      : h("p", {}, h("button", { onclick: () => go("home") }, t("report.again"))),
   ].filter(Boolean);
 }
 

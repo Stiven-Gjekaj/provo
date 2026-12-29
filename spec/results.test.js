@@ -40,3 +40,12 @@ test("each path keeps and clears its own marks", () => {
   assert.equal(makeResults(storage, "one").data.platform, null);
   assert.equal(makeResults(storage, "two").data.platform, "ios");
 });
+
+test("a new run keeps only its own values", () => {
+  const storage = fakeStorage();
+  const results = makeResults(storage, "one");
+  results.reset("mac", 1, { seller: true });
+  assert.equal(makeResults(storage, "one").data.seller, true);
+  results.reset("mac", 2);
+  assert.equal(makeResults(storage, "one").data.seller, undefined);
+});
