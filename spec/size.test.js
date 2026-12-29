@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { readdirSync, statSync } from "node:fs";
 
 const root = new URL("../", import.meta.url);
-const folders = ["css/", "js/", "js/vendor/", "lang/", "manual/", "tests/"];
+const folders = ["css/", "js/", "js/vendor/", "lang/", "manual/", "sell/", "tests/"];
 const files = ["index.html", "icon.svg"];
 
 // Count each file of the page without compression, also the files that load
