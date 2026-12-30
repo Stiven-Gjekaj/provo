@@ -36,8 +36,8 @@ A page that checks a used phone or laptop before a person buys it.
 **Added**
 
 - **Six tests**: screen, touch, keyboard, speakers, microphone, and cameras.
-- **Four checks by hand**: battery health, account lock, charging, and water
-  damage, with steps for iPhone, Android, Windows, and Mac.
+- **Four checks by hand**: battery health, charging, water damage, and account
+  lock, with steps for iPhone, Android, Windows, and Mac.
 - **A report** that the buyer copies, saves, or scans with their own phone.
 - **"Check another device"**, with a QR code of the page address and the short
   address in large text.

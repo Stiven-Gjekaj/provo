@@ -89,9 +89,9 @@ A web page cannot test these things, so it tells you where to look on iPhone,
 Android, Windows, and Mac:
 
 - **Battery health**
-- **Account lock**
 - **Charging**
 - **Water damage**
+- **Account lock**
 
 ---
 
