@@ -6,7 +6,7 @@
 
 _Two guided paths in the browser, one for the buyer and one for the seller._
 
-[![CI](https://img.shields.io/github/actions/workflow/status/Stiven-Gjekaj/provo/ci.yml?branch=main&style=for-the-badge&label=ci&labelColor=ffd21f&logo=githubactions&logoColor=11181f)](https://github.com/Stiven-Gjekaj/provo/actions/workflows/ci.yml)
+[![CI](https://img.shields.io/github/actions/workflow/status/ZeroWarnings/provo/ci.yml?branch=main&style=for-the-badge&label=ci&labelColor=ffd21f&logo=githubactions&logoColor=11181f)](https://github.com/ZeroWarnings/provo/actions/workflows/ci.yml)
 ![JavaScript](https://img.shields.io/badge/javascript-ffd21f?style=for-the-badge&logo=javascript&logoColor=11181f)
 ![No build step](https://img.shields.io/badge/no_build_step-ffdd57?style=for-the-badge&logoColor=11181f)
 ![Under 200 KB](https://img.shields.io/badge/under_200_kb-ffe785?style=for-the-badge&logoColor=11181f)
@@ -14,7 +14,7 @@ _Two guided paths in the browser, one for the buyer and one for the seller._
 [![MIT licence](https://img.shields.io/badge/mit_licence-fff6cc?style=for-the-badge&logoColor=11181f)](LICENSE)
 
 <p align="center">
-  <a href="https://stiven-gjekaj.github.io/provo/"><b>Open the page</b></a> |
+  <a href="https://zerowarnings.github.io/provo/"><b>Open the page</b></a> |
   <a href="#what-it-checks"><b>What it checks</b></a> |
   <a href="#use-it"><b>Use it</b></a> |
   <a href="#sell-a-device"><b>Sell a device</b></a> |
@@ -97,7 +97,7 @@ Android, Windows, and Mac:
 
 ## Use it
 
-1. Open **[stiven-gjekaj.github.io/provo](https://stiven-gjekaj.github.io/provo/)**
+1. Open **[zerowarnings.github.io/provo](https://zerowarnings.github.io/provo/)**
    on your own phone, and select **I am buying**.
 2. Select **Check another device**. The page shows a QR code.
 3. Scan the code with the used phone. On a laptop, type the short address.
@@ -235,5 +235,5 @@ The QR codes use
 Arase, also under the MIT licence.
 
 <div align="center">
-<sub>Try it before you buy it. <a href="https://stiven-gjekaj.github.io/provo/">Open the page</a>.</sub>
+<sub>Try it before you buy it. <a href="https://zerowarnings.github.io/provo/">Open the page</a>.</sub>
 </div>

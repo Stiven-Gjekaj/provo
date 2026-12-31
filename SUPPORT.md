@@ -13,7 +13,7 @@
 
 ## Ask a question or report a problem
 
-- Search the existing [issues](https://github.com/Stiven-Gjekaj/provo/issues)
+- Search the existing [issues](https://github.com/ZeroWarnings/provo/issues)
   first.
 - If a test does not operate, open a bug report. Give the model of the device,
   the browser, and the version of the system.

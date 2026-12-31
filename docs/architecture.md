@@ -106,7 +106,7 @@ If the browser blocks the storage, the page keeps both in memory only.
 The QR code of the report holds the page address and the results:
 
 ```
-https://stiven-gjekaj.github.io/provo/?lang=en#r=1.android.hugnv.screen-p_touch-f
+https://zerowarnings.github.io/provo/?lang=en#r=1.android.hugnv.screen-p_touch-f
 ```
 
 The part after `#r=` has four fields, with a dot between them:
