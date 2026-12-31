@@ -4,6 +4,9 @@
 
 # Contributing to Provo
 
+Read the [rules of the ZeroWarnings organization](https://github.com/ZeroWarnings/.github/blob/main/CONTRIBUTING.md) first.
+They apply to this repository too.
+
 Contributions of all kinds are welcome: a new test, a new language, a better
 translation, a correction of the manual steps, and a report from a real device.
 
